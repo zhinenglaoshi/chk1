@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>初中物理 · 知识点全览</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', 'Noto Serif SC', system-ui, sans-serif;
+            background: #f5f3f0;
+            color: #1a1a1a;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0c0c1d 0%, #1a1040 40%, #2d1b69 70%, #0f3460 100%);
+            color: #fff;
+            text-align: center;
+            padding: 80px 24px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 20% 50%, rgba(108,130,251,0.12) 0%, transparent 50%), radial-gradient(ellipse at 80% 30%, rgba(252,92,125,0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .hero-icon-wrap { display: inline-block; cursor: pointer; text-align: center; margin-bottom: 16px; }
+        .hero-icon-wrap:hover .hero-icon { transform: scale(1.15) rotate(-10deg); }
+        .hero-icon { font-size: 64px; position: relative; background: none; border: none; display: inline-block; transition: transform 0.25s; line-height: 1; }
+        .hero-icon-label { display: block; font-size: 12px; color: rgba(255,255,255,0.35); letter-spacing: 2px; margin-top: 6px; font-weight: 500; transition: color 0.2s; }
+        .hero-icon-wrap:hover .hero-icon-label { color: rgba(255,255,255,0.6); }
+        .hero h1 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: clamp(32px, 5vw, 52px);
+            font-weight: 700;
+            letter-spacing: 4px;
+            position: relative;
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p { font-size: 15px; color: rgba(255,255,255,0.5); margin-top: 12px; letter-spacing: 2px; position: relative; }
+
+        .grade-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 28px;
+            position: relative;
+        }
+        .grade-btn {
+            padding: 12px 32px;
+            font-size: 15px;
+            font-weight: 700;
+            border: 2px solid rgba(255,255,255,0.15);
+            border-radius: 50px;
+            background: rgba(255,255,255,0.05);
+            color: rgba(255,255,255,0.4);
+            cursor: pointer;
+            transition: all 0.25s;
+            letter-spacing: 2px;
+            backdrop-filter: blur(4px);
+        }
+        .grade-btn:hover { border-color: rgba(255,255,255,0.3); color: rgba(255,255,255,0.7); }
+        .grade-btn.active {
+            background: rgba(255,215,0,0.15);
+            border-color: #ffd700;
+            color: #ffd700;
+            box-shadow: 0 0 30px rgba(255,215,0,0.1);
+        }
+
+        .nav-wrap {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(245,243,240,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e8e6e1;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .nav-wrap::-webkit-scrollbar { height: 0; }
+        .nav-inner {
+            display: flex;
+            gap: 2px;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+        .nav-btn {
+            flex-shrink: 0;
+            padding: 14px 18px;
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #999;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-btn:hover { color: #1a1a1a; }
+        .nav-btn.active { color: #1a1a1a; border-bottom-color: #1a1a1a; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+        .grade-section { display: none; }
+        .grade-section.active { display: block; }
+
+        .grade-head {
+            text-align: center;
+            padding: 40px 0 8px;
+        }
+        .grade-head h2 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: clamp(22px, 3vw, 32px);
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .grade-head .g8 { color: #6a82fb; }
+        .grade-head .g9 { color: #fc5c7d; }
+        .grade-head p { font-size: 13px; color: #bbb; margin-top: 6px; letter-spacing: 1px; }
+
+        .chapter { padding: 32px 0; scroll-margin-top: 60px; }
+        .chapter-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .chapter-num {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            color: #fff;
+            background: #1a1a1a;
+            padding: 4px 12px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+        }
+        .chapter-num.g8-bg { background: #6a82fb; }
+        .chapter-num.g9-bg { background: #fc5c7d; }
+        .chapter-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: clamp(20px, 2.5vw, 28px);
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+        .chapter-desc { font-size: 14px; color: #999; margin-bottom: 20px; line-height: 1.6; }
+
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+        .card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            border: 1px solid #eeece6;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,0.06); }
+        .card-icon { font-size: 28px; margin-bottom: 12px; }
+        .card h3 { font-family: 'Noto Serif SC', serif; font-size: 18px; font-weight: 700; color: #1a1a1a; margin-bottom: 8px; }
+        .card p { font-size: 14px; line-height: 1.8; color: #555; font-weight: 300; }
+        .card p strong { color: #1a1a1a; font-weight: 600; }
+        .card .tag {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 3px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #6a82fb;
+            background: rgba(108,130,251,0.08);
+            border-radius: 12px;
+        }
+
+        .formula {
+            display: inline-block;
+            margin: 6px 0;
+            padding: 4px 14px;
+            background: #f8f7f5;
+            border-radius: 8px;
+            font-family: 'Inter', 'Times New Roman', serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #d63031;
+            font-style: italic;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── Quiz ── */
+        .quiz-section {
+            background: linear-gradient(135deg, #0c0c1d 0%, #1a1040 40%, #2d1b69 70%, #0f3460 100%);
+            padding: 60px 24px 50px;
+            margin-top: 20px;
+            text-align: center;
+            color: #fff;
+            scroll-margin-top: 60px;
+        }
+        .quiz-section h2 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: clamp(26px, 4vw, 36px);
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .quiz-section > p { color: rgba(255,255,255,0.4); font-size: 14px; margin-bottom: 24px; letter-spacing: 1px; }
+
+        .quiz-grade-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+        .quiz-grade-btn {
+            padding: 10px 28px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 50px;
+            background: rgba(255,255,255,0.03);
+            color: rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 1px;
+        }
+        .quiz-grade-btn:hover { border-color: rgba(255,255,255,0.25); color: rgba(255,255,255,0.6); }
+        .quiz-grade-btn.active {
+            border-color: #ffd700;
+            color: #ffd700;
+            background: rgba(255,215,0,0.08);
+        }
+
+        .quiz-box {
+            max-width: 680px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 18px;
+            padding: 36px 32px;
+            color: #1a1a1a;
+            text-align: left;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .quiz-progress { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; font-size: 13px; }
+        .quiz-progress .q-num { font-weight: 700; color: #1a1a1a; }
+        .quiz-progress .q-score { color: #6a82fb; font-weight: 600; }
+        .q-track { display: flex; gap: 4px; margin-bottom: 24px; }
+        .q-dot { flex: 1; height: 4px; border-radius: 4px; background: #eeece6; transition: background 0.3s; }
+        .q-dot.done { background: #00b894; }
+        .q-dot.wrong-dot { background: #d63031; }
+        .q-dot.active-dot { background: #1a1a1a; }
+
+        .q-text { font-family: 'Noto Serif SC', serif; font-size: 18px; line-height: 1.7; font-weight: 600; margin-bottom: 20px; color: #1a1a1a; }
+        .q-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+        .q-opt {
+            padding: 14px 18px;
+            border: 2px solid #e8e6e1;
+            border-radius: 12px;
+            background: #fff;
+            font-size: 15px;
+            color: #1a1a1a;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            font-family: 'Noto Serif SC', serif;
+            line-height: 1.5;
+        }
+        .q-opt:hover { border-color: #1a1a1a; background: #fafaf8; }
+        .q-opt.correct { border-color: #00b894; background: #e6faf5; color: #00b894; font-weight: 600; }
+        .q-opt.wrong { border-color: #d63031; background: #fff0f0; color: #d63031; font-weight: 600; }
+        .q-opt:disabled { cursor: not-allowed; opacity: 0.7; }
+        .q-opt.reveal { border-color: #00b894; background: #e6faf5; color: #00b894; font-weight: 600; }
+
+        .q-feedback { font-size: 14px; line-height: 1.6; padding: 14px 18px; border-radius: 10px; margin-bottom: 20px; display: none; }
+        .q-feedback.show { display: block; }
+        .q-feedback.ok { background: #e6faf5; color: #00b894; }
+        .q-feedback.fail { background: #fff0f0; color: #d63031; }
+
+        .q-next-btn {
+            padding: 12px 32px;
+            background: #1a1a1a;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+            display: none;
+        }
+        .q-next-btn:hover { background: #333; transform: translateY(-1px); }
+        .q-next-btn.show { display: inline-block; }
+
+        .quiz-result { text-align: center; padding: 20px 0; display: none; }
+        .quiz-result.show { display: block; }
+        .quiz-result .big-score { font-size: 72px; font-weight: 800; color: #1a1a1a; line-height: 1; margin-bottom: 8px; }
+        .quiz-result .big-score .total { font-size: 28px; color: #bbb; }
+        .quiz-result .score-label { font-size: 14px; color: #999; margin-bottom: 16px; letter-spacing: 2px; }
+        .quiz-result .score-comment { font-size: 18px; font-family: 'Noto Serif SC', serif; margin-bottom: 24px; }
+        .quiz-result .btn-restart {
+            padding: 12px 36px;
+            background: #1a1a1a;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+        .quiz-result .btn-restart:hover { background: #333; transform: translateY(-2px); }
+
+        footer { text-align: center; padding: 40px 24px; border-top: 1px solid #e8e6e1; color: #bbb; font-size: 12px; letter-spacing: 1px; }
+
+        .scroll-top {
+            position: fixed; right: 24px; bottom: 24px;
+            width: 44px; height: 44px; border-radius: 50%;
+            background: #1a1a1a; color: #fff; border: none;
+            cursor: pointer; font-size: 18px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+            transition: transform 0.2s; z-index: 50; display: none;
+        }
+        .scroll-top:hover { transform: scale(1.1); }
+        .scroll-top.show { display: block; }
+
+        /* ── 智能体 ── */
+        .ai-btn {
+            position: fixed; right: 24px; bottom: 78px;
+            width: 52px; height: 52px; border-radius: 50%;
+            background: linear-gradient(135deg, #6a82fb, #fc5c7d);
+            color: #fff; border: none;
+            cursor: pointer; font-size: 24px;
+            box-shadow: 0 4px 20px rgba(108,130,251,0.35);
+            transition: all 0.2s;
+            z-index: 100; display: flex;
+            align-items: center; justify-content: center;
+        }
+        .ai-btn:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(108,130,251,0.45); }
+        .ai-btn.close { background: #555; }
+
+        .ai-panel {
+            position: fixed; right: 24px; bottom: 140px;
+            width: 440px; max-height: 600px;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 16px 60px rgba(0,0,0,0.18);
+            z-index: 100;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            animation: aiUp 0.3s ease;
+        }
+        .ai-panel.show { display: flex; }
+
+        /* ── 全屏模式 ── */
+        .ai-panel.fullscreen {
+            right: 0 !important; bottom: 0 !important;
+            width: 100% !important; max-height: 100% !important;
+            height: 100vh !important;
+            border-radius: 0;
+            animation: none;
+            background: linear-gradient(150deg, #0c0c1d 0%, #1a1040 40%, #2d1b69 70%, #0f3460 100%);
+        }
+        .ai-panel.fullscreen::before {
+            content: '';
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 30%, rgba(108,130,251,0.10) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(252,92,125,0.06) 0%, transparent 50%);
+            pointer-events: none; z-index: 0;
+        }
+        .ai-panel.fullscreen .ai-head,
+        .ai-panel.fullscreen .ai-body,
+        .ai-panel.fullscreen .ai-foot { position: relative; z-index: 1; }
+        .ai-panel.fullscreen .ai-head {
+            padding: 24px 32px;
+            background: rgba(255,255,255,0.04);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            backdrop-filter: blur(12px);
+        }
+        .ai-panel.fullscreen .ai-head h3 { font-size: 20px; letter-spacing: 2px; }
+        .ai-panel.fullscreen .ai-head .ai-close {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.5);
+            font-size: 16px; display: inline-flex; align-items: center; justify-content: center;
+            transition: all 0.2s;
+        }
+        .ai-panel.fullscreen .ai-head .ai-close:hover { background: rgba(255,255,255,0.12); color: #fff; }
+        .ai-panel.fullscreen .ai-body {
+            max-height: none !important; flex: 1;
+            padding: 24px 32px;
+            scroll-behavior: smooth;
+        }
+        .ai-panel.fullscreen .ai-body::-webkit-scrollbar { width: 6px; }
+        .ai-panel.fullscreen .ai-body::-webkit-scrollbar-track { background: transparent; }
+        .ai-panel.fullscreen .ai-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 6px; }
+        .ai-panel.fullscreen .ai-foot {
+            padding: 20px 32px 24px;
+            background: rgba(0,0,0,0.15);
+            border-top: 1px solid rgba(255,255,255,0.06);
+            backdrop-filter: blur(8px);
+        }
+        .ai-panel.fullscreen .ai-foot input {
+            font-size: 15px; padding: 14px 22px;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.06);
+            border: 1.5px solid rgba(255,255,255,0.08);
+            color: #fff;
+        }
+        .ai-panel.fullscreen .ai-foot input::placeholder { color: rgba(255,255,255,0.25); }
+        .ai-panel.fullscreen .ai-foot input:focus { border-color: rgba(255,215,0,0.4); background: rgba(255,255,255,0.08); }
+        .ai-panel.fullscreen .ai-foot button {
+            padding: 14px 28px; font-size: 15px;
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            color: #1a1a1a; font-weight: 700;
+            border-radius: 30px;
+        }
+        .ai-panel.fullscreen .ai-foot button:hover { transform: scale(1.04); }
+        .ai-panel.fullscreen .ai-foot button:active { transform: scale(0.96); }
+
+        .ai-panel.fullscreen .ai-msg.bot .bubble {
+            background: rgba(255,255,255,0.88);
+            color: #1a1a1a;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+        .ai-panel.fullscreen .ai-msg.user .bubble {
+            background: linear-gradient(135deg, rgba(108,130,251,0.5), rgba(252,92,125,0.3));
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        .ai-panel.fullscreen .typing-dots span {
+            background: rgba(255,255,255,0.3);
+        }
+
+        @keyframes aiUp {
+            from { opacity: 0; transform: translateY(16px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* ── AI 头部 ── */
+        .ai-head {
+            padding: 16px 18px;
+            background: linear-gradient(135deg, #6a82fb, #fc5c7d);
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .ai-head h3 { font-size: 15px; font-weight: 700; letter-spacing: 1px; }
+        .ai-head .ai-close { background: none; border: none; color: rgba(255,255,255,0.7); cursor: pointer; font-size: 18px; padding: 0 4px; transition: color 0.15s; }
+        .ai-head .ai-close:hover { color: #fff; }
+
+        /* ── AI 消息区 ── */
+        .ai-body {
+            flex: 1; overflow-y: auto; padding: 16px 18px;
+            min-height: 260px; max-height: 440px;
+            background: #fafaf8;
+            scroll-behavior: smooth;
+        }
+        .ai-body::-webkit-scrollbar { width: 4px; }
+        .ai-body::-webkit-scrollbar-thumb { background: #ddd; border-radius: 4px; }
+
+        .ai-msg {
+            margin-bottom: 14px;
+            display: flex;
+            gap: 10px;
+            animation: msgIn 0.3s ease;
+        }
+        @keyframes msgIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .ai-msg.bot { justify-content: flex-start; }
+        .ai-msg.user { justify-content: flex-end; }
+
+        .ai-msg .avatar {
+            width: 32px; height: 32px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px; flex-shrink: 0;
+        }
+        .ai-msg.bot .avatar {
+            background: linear-gradient(135deg, #6a82fb, #fc5c7d);
+            box-shadow: 0 2px 8px rgba(108,130,251,0.2);
+        }
+        .ai-msg.user .avatar {
+            background: #1a1a1a;
+            font-size: 14px;
+            order: 1;
+        }
+
+        .ai-msg .bubble {
+            max-width: 78%;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 14px;
+            line-height: 1.7;
+            word-break: break-word;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+        }
+        .ai-msg.bot .bubble {
+            background: #fff;
+            color: #1a1a1a;
+            border-bottom-left-radius: 4px;
+            border: 1px solid #eeece6;
+        }
+        .ai-msg.user .bubble {
+            background: linear-gradient(135deg, #6a82fb, #7c5cfc);
+            color: #fff;
+            border-bottom-right-radius: 4px;
+        }
+
+        /* ── AI 输入区 ── */
+        .ai-foot {
+            padding: 10px 14px;
+            border-top: 1px solid #e8e6e1;
+            display: flex;
+            gap: 8px;
+            background: #fff;
+            flex-shrink: 0;
+        }
+        .ai-foot input {
+            flex: 1;
+            padding: 10px 18px;
+            border: 1.5px solid #e8e6e1;
+            border-radius: 24px;
+            font-size: 14px;
+            outline: none;
+            font-family: 'Inter', 'Noto Serif SC', sans-serif;
+            background: #f8f7f5;
+            transition: all 0.2s;
+            color: #1a1a1a;
+        }
+        .ai-foot input:focus { border-color: #6a82fb; background: #fff; box-shadow: 0 0 0 3px rgba(108,130,251,0.08); }
+        .ai-foot input::placeholder { color: #bbb; }
+        .ai-foot button {
+            padding: 10px 22px;
+            background: linear-gradient(135deg, #6a82fb, #fc5c7d);
+            color: #fff;
+            border: none;
+            border-radius: 24px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.15s;
+            white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(108,130,251,0.2);
+        }
+        .ai-foot button:hover { transform: scale(1.04); box-shadow: 0 4px 16px rgba(108,130,251,0.3); }
+        .ai-foot button:active { transform: scale(0.96); }
+
+        /* ── 打字动画 ── */
+        .typing-dots { display: flex; gap: 4px; padding: 4px 0; }
+        .typing-dots span {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: rgba(0,0,0,0.2);
+            animation: dotJump 1.2s ease-in-out infinite;
+        }
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes dotJump {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-6px); }
+        }
+
+        @media (max-width: 520px) {
+            .ai-panel { right: 8px; left: 8px; width: auto; bottom: 136px; max-height: 70vh; }
+            .ai-btn { right: 14px; bottom: 78px; }
+            .ai-panel.fullscreen .ai-head { padding: 16px 20px; }
+            .ai-panel.fullscreen .ai-head h3 { font-size: 16px; }
+            .ai-panel.fullscreen .ai-body { padding: 16px 20px; }
+            .ai-panel.fullscreen .ai-foot { padding: 14px 20px 18px; }
+            .ai-msg .avatar { width: 28px; height: 28px; font-size: 14px; }
+        }
+
+        /* ── 错题本 ── */
+        .wrongbook-section {
+            background: #f5f3f0;
+            padding: 48px 24px;
+            text-align: center;
+            border-top: 1px solid #e8e6e1;
+            scroll-margin-top: 60px;
+        }
+        .wrongbook-section h2 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: clamp(24px, 3.5vw, 32px);
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 6px;
+        }
+        .wrongbook-section > p {
+            font-size: 13px;
+            color: #bbb;
+            margin-bottom: 28px;
+            letter-spacing: 1px;
+        }
+        .wrongbook-empty {
+            padding: 40px 20px;
+            color: #ccc;
+            font-size: 15px;
+        }
+        .wrongbook-empty .big-emoji { font-size: 48px; margin-bottom: 12px; }
+        .wrongbook-list {
+            max-width: 680px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            text-align: left;
+        }
+        .wb-item {
+            background: #fff;
+            border-radius: 14px;
+            padding: 20px 22px;
+            border: 1px solid #eeece6;
+            border-left: 4px solid #d63031;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+        .wb-item .wb-q {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .wb-item .wb-ans {
+            font-size: 13px;
+            line-height: 1.6;
+            padding: 8px 12px;
+            background: #f8f7f5;
+            border-radius: 8px;
+        }
+        .wb-item .wb-ans .wrong-label { color: #d63031; font-weight: 600; }
+        .wb-item .wb-ans .right-label { color: #00b894; font-weight: 600; }
+        .wb-item .wb-explain {
+            margin-top: 8px;
+            font-size: 13px;
+            color: #888;
+            line-height: 1.5;
+        }
+        .wb-clear-btn {
+            margin-top: 24px;
+            padding: 10px 28px;
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(214,48,49,0.6);
+            background: rgba(214,48,49,0.06);
+            border: 1px solid rgba(214,48,49,0.12);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .wb-clear-btn:hover {
+            color: #d63031;
+            background: rgba(214,48,49,0.1);
+            border-color: rgba(214,48,49,0.25);
+        }
+
+        @media (max-width: 640px) {
+            .hero { padding: 60px 16px 48px; }
+            .card-grid { grid-template-columns: 1fr; }
+            .nav-btn { padding: 12px 14px; font-size: 11px; }
+            .chapter { padding: 24px 0; }
+            .container { padding: 0 16px; }
+            .quiz-box { padding: 24px 18px; }
+            .q-text { font-size: 16px; }
+            .quiz-result .big-score { font-size: 52px; }
+            .grade-btn, .quiz-grade-btn { padding: 10px 20px; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="hero-icon-wrap" onclick="openAI(true)" title="点击打开物理助教">
+        <div class="hero-icon">⚛️</div>
+        <span class="hero-icon-label">AI 助手</span>
+    </div>
+    <h1>初中物理 · 知识全览</h1>
+    <p>覆盖声、光、力、热、电 · 系统复习</p>
+    <div class="grade-tabs">
+        <button class="grade-btn active" id="grade8Btn" onclick="switchGrade(8)">📘 初二物理</button>
+        <button class="grade-btn" id="grade9Btn" onclick="switchGrade(9)">📕 初三物理</button>
+    </div>
+</header>
+
+<nav class="nav-wrap" id="navWrap">
+    <div class="nav-inner" id="navInner"></div>
+</nav>
+
+<main id="mainContent"></main>
+
+<!-- ═══ QUIZ ═══ -->
+<section class="quiz-section" id="quizSection">
+    <h2>📝 挑战一下</h2>
+    <p>测试你的物理掌握程度</p>
+    <div class="quiz-grade-tabs">
+        <button class="quiz-grade-btn active" id="quizGrade8Btn" onclick="switchQuizGrade(8)">📘 初二</button>
+        <button class="quiz-grade-btn" id="quizGrade9Btn" onclick="switchQuizGrade(9)">📕 初三</button>
+    </div>
+    <div class="quiz-box" id="quizBox">
+        <div class="quiz-progress">
+            <span class="q-num" id="qNum">第 1 / 15 题</span>
+            <span class="q-score" id="qScore">✅ 0 分</span>
+        </div>
+        <div class="q-track" id="qTrack"></div>
+        <div class="q-text" id="qText"></div>
+        <div class="q-options" id="qOptions"></div>
+        <div class="q-feedback" id="qFeedback"></div>
+        <button class="q-next-btn" id="qNextBtn">下一题 →</button>
+        <div class="quiz-result" id="quizResult"></div>
+    </div>
+</section>
+
+<!-- ═══ 错题本 ═══ -->
+<section class="wrongbook-section" id="wrongbookSection">
+    <h2>📕 错题本</h2>
+    <p>答错的题目会自动收录，方便集中复习</p>
+    <div id="wrongbookContent"></div>
+</section>
+
+<footer><p>初中物理 · 知识点全览 &nbsp;|&nbsp; 仅供学习参考</p></footer>
+<button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ═══ 智能体 ═══ -->
+<button class="ai-btn" id="aiBtn" onclick="toggleAI(false,false)">🤖</button>
+<div class="ai-panel" id="aiPanel">
+    <div class="ai-head">
+        <h3>🤖 物理助教</h3>
+        <div>
+            <button class="ai-close" onclick="clearAIHistory()" title="清除历史" style="margin-right:6px;font-size:14px">🗑️</button>
+            <button class="ai-close" onclick="openAI(false)" title="窗口模式" style="margin-right:8px">🗖</button>
+            <button class="ai-close" onclick="toggleAI(false,false)" title="关闭">✕</button>
+        </div>
+    </div>
+    <div class="ai-body" id="aiBody"></div>
+    <div class="ai-foot">
+        <input type="text" id="aiInput" placeholder="问一个物理问题..." maxlength="100" />
+        <button onclick="sendAI()">发送</button>
+    </div>
+</div>
+
+<script>
+// ══ 初二数据 ══
+const grade8Chapters = [
+    { id:'sheng', num:'01', title:'声现象', icon:'🔊', desc:'声音的产生与传播、特性及应用。',
+      cards:[
+        { icon:'🎵', title:'声音的产生与传播', content:'声音由物体<strong>振动</strong>产生，振动停止发声停止。声音的传播需要<strong>介质</strong>（固、液、气），<strong>真空不能传声</strong>。声速：v<sub>固</sub> > v<sub>液</sub> > v<sub>气</sub>。15℃空气中声速约 <span class="formula">340 m/s</span>，温度每升高1℃声速增加约0.6 m/s。' },
+        { icon:'📡', title:'回声与应用', content:'回声是声音反射形成的。人耳区分回声与原声需相差 <strong>0.1 s</strong> 以上。<span class="formula">s = vt / 2</span>（注意除以2）。应用：<strong>声呐</strong>利用超声波测距、B超诊断、超声清洗。', tag:'常考计算' },
+        { icon:'🎶', title:'声音三要素', content:'<strong>音调</strong>：由<strong>频率</strong>决定，频率高音调高。弦越短/细/紧音调越高。<strong>响度</strong>：由<strong>振幅</strong>和距离决定。<strong>音色</strong>：由材料结构决定，用于区分不同发声体。', tag:'三大特征' },
+        { icon:'📊', title:'超声波与次声波', content:'<strong>超声波</strong>（>20000Hz）：B超、声呐、清洗、碎石。<strong>次声波</strong>（<20Hz）：地震、火山、核爆产生，可预测灾害。', tag:'拓展' },
+        { icon:'🔬', title:'噪声控制', content:'三个环节：①<strong>声源处</strong>（消声器、禁止鸣笛）；②<strong>传播中</strong>（隔音墙、植树）；③<strong>人耳处</strong>（耳塞）。', tag:'应用' },
+    ]},
+    { id:'guang', num:'02', title:'光现象', icon:'☀️', desc:'光的直线传播、反射、折射及颜色。',
+      cards:[
+        { icon:'💡', title:'光的直线传播', content:'光在<strong>同种均匀介质</strong>中沿直线传播。现象：影子、日食月食、小孔成像（倒立实像）。光速：<span class="formula">3 × 10⁸ m/s</span>（真空中），水中约为 3/4 c。' },
+        { icon:'🪞', title:'光的反射定律', content:'三线共面、两线分居、两角相等。<strong>反射角等于入射角</strong>。镜面反射（平行光→平行反射）和漫反射（平行光→各方向）都遵循反射定律。光路<strong>可逆</strong>。', tag:'必考' },
+        { icon:'🪟', title:'平面镜成像', content:'①像物等大；②像物到镜等距；③连线与镜垂直；④<strong>正立等大虚像</strong>。应用：穿衣镜、潜望镜。作图时虚像用<strong>虚线</strong>表示。', tag:'实验必考' },
+        { icon:'🌊', title:'光的折射', content:'光从一种介质斜射入另一种时发生偏折。空气→水：折射角 < 入射角；水→空气：折射角 > 入射角。现象：水中筷子弯折、池水变浅、海市蜃楼。' },
+        { icon:'🌈', title:'光的色散与颜色', content:'<strong>色散</strong>：白光分为红橙黄绿蓝靛紫。<strong>三原色</strong>：红、绿、蓝。不透明物体颜色由<strong>反射</strong>的色光决定。' },
+        { icon:'👁️', title:'红外线与紫外线', content:'<strong>红外线</strong>：热效应，遥控、夜视、热成像。<strong>紫外线</strong>：使荧光物质发光，验钞、消毒。', tag:'拓展' },
+    ]},
+    { id:'toujing', num:'03', title:'透镜及其应用', icon:'🔍', desc:'凸透镜、凹透镜、成像规律及应用。',
+      cards:[
+        { icon:'🔎', title:'透镜基本概念', content:'<strong>凸透镜</strong>：中间厚边缘薄，对光<strong>会聚</strong>。<strong>凹透镜</strong>：中间薄边缘厚，对光<strong>发散</strong>。焦点F、光心O、主光轴。' },
+        { icon:'📐', title:'凸透镜成像五规律', content:'<strong>① u > 2f</strong> → 倒立缩小实像（照相机）<strong>② u = 2f</strong> → 倒立等大实像<strong>③ f < u < 2f</strong> → 倒立放大实像（投影仪）<strong>④ u = f</strong> → 不成像<strong>⑤ u < f</strong> → 正立放大虚像（放大镜）<br>口诀：一倍焦距分虚实，二倍焦距分大小；物近像远像变大。', tag:'必考必背' },
+        { icon:'📷', title:'生活中的透镜', content:'<strong>照相机</strong>：u>2f，倒立缩小实像。<strong>投影仪</strong>：f<u<2f，倒立放大实像（投影片倒放）。<strong>放大镜</strong>：u<f，正立放大虚像。' },
+        { icon:'👓', title:'眼睛与眼镜', content:'<strong>近视眼</strong>：像在视网膜前方，用<strong>凹透镜</strong>矫正。<strong>远视眼</strong>：像在视网膜后方，用<strong>凸透镜</strong>矫正。眼镜度数：<span class="formula">D = 100 / f</span>', tag:'常考' },
+    ]},
+    { id:'wutai', num:'04', title:'物态变化', icon:'🌡️', desc:'温度、六种物态变化及吸放热。',
+      cards:[
+        { icon:'🌡️', title:'温度与温度计', content:'温度计原理：液体<strong>热胀冷缩</strong>。摄氏温标：冰水0℃，沸水100℃。<strong>体温计</strong>：35~42℃，分度值0.1℃，有缩口可离体读数，用前要甩。' },
+        { icon:'🧊', title:'熔化和凝固', content:'<strong>晶体</strong>：有固定熔点（冰、金属），熔化吸热温度不变。<strong>非晶体</strong>：无固定熔点（蜡、玻璃），熔化时温度上升。熔化条件：①达熔点；②继续吸热。', tag:'易错' },
+        { icon:'💨', title:'汽化（蒸发与沸腾）', content:'<strong>蒸发</strong>：任何时候进行，只发生在表面，吸热致冷。<strong>沸腾</strong>：达沸点，内外部同时进行，吸热温度不变。沸点随气压升高而<strong>升高</strong>（高压锅）。' },
+        { icon:'💧', title:'液化', content:'气→液，<strong>放热</strong>。方法：①降低温度（白气、露珠）；②压缩体积（液化石油气）。' },
+        { icon:'❄️', title:'升华与凝华', content:'<strong>升华</strong>（固→气，吸热）：干冰人工降雨、樟脑丸变小。<strong>凝华</strong>（气→固，放热）：霜、雾凇、窗花。<br>口诀：<strong>熔化汽化升华吸，凝固液化凝华放</strong>。', tag:'必背' },
+    ]},
+    { id:'dianlu', num:'05', title:'电流和电路', icon:'⚡', desc:'电荷、电流、电路基本连接方式。',
+      cards:[
+        { icon:'⚡', title:'摩擦起电与电荷', content:'摩擦起电本质：<strong>电子转移</strong>。玻璃棒（丝绸）带正电（失电子），橡胶棒（毛皮）带负电（得电子）。同种电荷相<strong>斥</strong>，异种相<strong>吸</strong>。' },
+        { icon:'🔋', title:'电流与电路', content:'<strong>电流</strong>：电荷定向移动形成，方向为正电荷移动方向。<strong>电路四要素</strong>：电源、用电器、开关、导线。<strong>状态</strong>：通路、断路、短路。' },
+        { icon:'🔗', title:'串联与并联', content:'<strong>串联</strong>：一条路，各用电器互相影响。<strong>并联</strong>：多条路，互不影响。家庭电路并联，开关与用电器串联。', tag:'核心' },
+        { icon:'📏', title:'电流表使用', content:'①<strong>串联</strong>；②正进负出；③不超量程；④<strong>绝不允许</strong>直接接电源两极。读数看清量程和分度值。', tag:'实验' },
+        { icon:'🔬', title:'导体与绝缘体', content:'<strong>导体</strong>：易导电（金属、人体、大地、石墨、溶液）。<strong>绝缘体</strong>：不易导电（橡胶、塑料、玻璃、干燥空气）。在一定条件下可转化。', tag:'辨析' },
+    ]},
+    { id:'diandianzu', num:'06', title:'电压和电阻', icon:'🔌', desc:'电压作用、电阻影响因素、变阻器。',
+      cards:[
+        { icon:'🔋', title:'电压与电压表', content:'电压是形成电流的原因。<strong>常见值</strong>：干电池1.5V，蓄电池2V，家庭220V，安全电压<strong>不高于36V</strong>。电压表<strong>并联</strong>，可接电源两极。', tag:'记数值' },
+        { icon:'📊', title:'串并联电压规律', content:'<strong>串联</strong>：总电压等于各用电器电压之<strong>和</strong>。<strong>并联</strong>：各支路电压<strong>相等</strong>。串联分压（电阻大分压多）。', tag:'核心规律' },
+        { icon:'⚙️', title:'电阻与影响因素', content:'电阻表示导体对电流的阻碍作用，单位Ω。<strong>影响因素</strong>：材料、长度（越长越大）、横截面积（越大越小）、温度。电阻是导体<strong>本身</strong>的性质，与U、I<strong>无关</strong>！', tag:'易错' },
+        { icon:'🎛️', title:'滑动变阻器', content:'原理：改变电阻丝<strong>长度</strong>来改变电阻。使用：<strong>一上一下</strong>，闭合开关前滑片调至最大阻值端。作用：保护电路、改变电流电压。', tag:'实验必考' },
+    ]},
+];
+
+const grade9Chapters = [
+    { id:'ouding', num:'07', title:'欧姆定律', icon:'📐', desc:'欧姆定律及其在串并联电路中的应用。',
+      cards:[
+        { icon:'📏', title:'欧姆定律', content:'导体电流与电压成<strong>正比</strong>，与电阻成<strong>反比</strong>。<span class="formula">I = U / R</span>。<strong>注意</strong>：R=U/I是计算式，不能说R与U成正比、与I成反比。', tag:'核心公式' },
+        { icon:'🔬', title:'伏安法测电阻', content:'原理：<span class="formula">R = U / I</span>。滑动变阻器作用：①保护电路；②多次测量取平均减小误差。数据处理：<span class="formula">R = (R₁+R₂+R₃)/3</span>', tag:'必做实验' },
+        { icon:'💡', title:'串联分压与并联分流', content:'<strong>串联分压</strong>：<span class="formula">U₁/U₂ = R₁/R₂</span>。<strong>并联分流</strong>：<span class="formula">I₁/I₂ = R₂/R₁</span>。', tag:'难点' },
+        { icon:'🔗', title:'动态电路分析', content:'串联：一阻变→全阻变→电流变→各电压变。并联：一支变化不影响另一支（电压不变）。口诀：<strong>串联牵一发而动全身，并联各支路独立</strong>。', tag:'难点' },
+    ]},
+    { id:'diangonglv', num:'08', title:'电功率', icon:'💡', desc:'电功、电功率、焦耳定律、家庭电路。',
+      cards:[
+        { icon:'⚡', title:'电能与电功', content:'<span class="formula">W = UIt</span>。单位：J、kW·h。<span class="formula">1 kW·h = 3.6 × 10⁶ J</span>。<strong>电能表</strong>测量消耗电能。', tag:'记单位' },
+        { icon:'💡', title:'电功率', content:'<span class="formula">P = UI = W/t</span>。纯电阻：<span class="formula">P = I²R = U²/R</span>。<span class="formula">P<sub>实</sub>/P<sub>额</sub> = (U<sub>实</sub>/U<sub>额</sub>)²</span>。', tag:'核心公式' },
+        { icon:'🔥', title:'焦耳定律', content:'<span class="formula">Q = I²Rt</span>（适用于所有电路）。<strong>纯电阻</strong>：Q=W；<strong>非纯电阻</strong>（电动机）：W>Q。', tag:'易混淆' },
+        { icon:'🔌', title:'家庭电路与安全用电', content:'<strong>三孔插座</strong>：左零右火上接地。<strong>保险丝</strong>：铅锑合金，电阻率大熔点低。<strong>绝不用</strong>铁丝铜丝代替。<strong>安全电压</strong>：不高于36V。', tag:'安全' },
+    ]},
+    { id:'dianci', num:'09', title:'电与磁', icon:'🧲', desc:'磁现象、电磁铁、电动机与发电机。',
+      cards:[
+        { icon:'🧲', title:'磁现象与磁场', content:'磁体吸引铁钴镍。同名磁极<strong>相斥</strong>，异名<strong>相吸</strong>。<strong>磁感线</strong>：从N到S（外部）。<strong>地磁场</strong>：地磁N极在地理南极附近。' },
+        { icon:'🔄', title:'电生磁（奥斯特）', content:'通电导线周围有磁场。<strong>安培定则</strong>（右手螺旋）：四指指电流，大拇指指N极。通电螺线管磁场类似条形磁铁。', tag:'必考' },
+        { icon:'🔧', title:'电磁铁', content:'带铁芯的螺线管。<strong>影响因素</strong>：电流越大、匝数越多磁性越强。应用：起重机、电铃、电磁继电器（低控高）。', tag:'应用' },
+        { icon:'⚙️', title:'磁场对电流的作用（电动机）', content:'通电导体在磁场中受力。<strong>能量转化</strong>：电能→机械能。<strong>换向器</strong>：改变电流方向使线圈连续转动。' },
+        { icon:'💡', title:'电磁感应（发电机）', content:'<strong>法拉第发现</strong>：闭合电路部分导体切割磁感线产生感应电流。<strong>能量转化</strong>：机械能→电能。交流电频率50Hz。', tag:'对比电动机' },
+    ]},
+    { id:'yundongli', num:'10', title:'运动和力', icon:'🏃', desc:'运动的描述、牛顿第一定律、力和运动。',
+      cards:[
+        { icon:'📏', title:'机械运动与速度', content:'<strong>参照物</strong>：被选作标准的物体。运动和静止<strong>相对</strong>的。<span class="formula">v = s / t</span>。<span class="formula">1 m/s = 3.6 km/h</span>。<strong>匀速直线运动</strong>：v不变。', tag:'基础' },
+        { icon:'🍎', title:'牛顿第一定律与惯性', content:'一切物体不受力时，保持静止或匀速直线运动。<strong>力是改变运动状态的原因</strong>。<strong>惯性</strong>：物体固有属性，只与<strong>质量</strong>有关，与速度无关。', tag:'易错必考' },
+        { icon:'⚖️', title:'二力平衡', content:'条件：①同一物体②大小相等③方向相反④同一直线。<strong>平衡力 vs 相互作用力</strong>：平衡力同物体，相互作用力不同物体。', tag:'区分' },
+        { icon:'🦶', title:'摩擦力', content:'方向与相对运动（趋势）相反。<strong>影响因素</strong>：压力大小和接触面粗糙程度。<strong>与面积、速度无关</strong>。<strong>增大</strong>：增大压力/粗糙度。<strong>减小</strong>：润滑/滚动/气垫。', tag:'常考实验' },
+    ]},
+    { id:'yaqiang', num:'11', title:'压强', icon:'📐', desc:'压强、液体压强、大气压强、流体压强。',
+      cards:[
+        { icon:'📏', title:'压强概念', content:'<span class="formula">p = F / S</span>。单位：帕斯卡（Pa）。<strong>增大压强</strong>：增压力或减面积（刀锋利）。<strong>减小压强</strong>：减压力或增面积（坦克履带）。', tag:'基础' },
+        { icon:'💧', title:'液体压强', content:'<span class="formula">p = ρgh</span>。液体各方向都有压强，同深度各向相等。<strong>连通器</strong>：液面相平。应用：茶壶、船闸。', tag:'公式必背' },
+        { icon:'🌬️', title:'大气压强', content:'<strong>马德堡半球实验</strong>证明存在。<strong>托里拆利实验</strong>测出值。<span class="formula">1 atm = 1.013 × 10⁵ Pa</span>。高度越高气压越小。沸点随气压增大而升高（高压锅）。', tag:'重要实验' },
+        { icon:'✈️', title:'流体压强与流速', content:'流速大→压强小（<strong>伯努利原理</strong>）。<strong>机翼</strong>：上弧下平，上流速大压强小，产生升力。<strong>安全线</strong>：列车旁流速大，人易被"吸"。', tag:'应用' },
+    ]},
+    { id:'fuli', num:'12', title:'浮力', icon:'🚢', desc:'浮力产生原因、阿基米德原理、浮沉条件。',
+      cards:[
+        { icon:'🛥️', title:'浮力与产生原因', content:'浸在液体中受到向上托的力，方向<strong>竖直向上</strong>。<strong>产生原因</strong>：上下表面压力差。<span class="formula">F<sub>浮</sub> = G - F<sub>示</sub></span>（称重法）。浸没后深度增加，浮力<strong>不变</strong>。', tag:'易错' },
+        { icon:'🛁', title:'阿基米德原理', content:'<span class="formula">F<sub>浮</sub> = G<sub>排</sub> = ρ<sub>液</sub>gV<sub>排</sub></span>。浮力与ρ<sub>液</sub>和V<sub>排</sub>有关，与物体密度、形状无关。', tag:'核心公式' },
+        { icon:'🎈', title:'浮沉条件', content:'<strong>F<sub>浮</sub> > G</strong> → 上浮→漂浮（F<sub>浮</sub>=G）。<strong>F<sub>浮</sub> = G</strong> → 悬浮。<strong>F<sub>浮</sub> < G</strong> → 下沉。<br>ρ<sub>液</sub> > ρ<sub>物</sub>上浮，ρ<sub>液</sub> < ρ<sub>物</sub>下沉。', tag:'核心难点' },
+        { icon:'🚢', title:'浮力应用', content:'<strong>轮船</strong>：空心法增大V<sub>排</sub>。<strong>潜水艇</strong>：改变自重（水舱）。<strong>密度计</strong>：漂浮，上小下大。<strong>热气球</strong>：加热空气降密度。', tag:'应用' },
+    ]},
+    { id:'gongneng', num:'13', title:'功和机械能', icon:'⚙️', desc:'功、功率、简单机械、机械能。',
+      cards:[
+        { icon:'💪', title:'功', content:'<span class="formula">W = Fs</span>。<strong>不做功三种情况</strong>：有力无距（推车没动）、有距无力（靠惯性）、力距垂直（提水水平走）。', tag:'易错' },
+        { icon:'🏎️', title:'功率', content:'<span class="formula">P = W / t = Fv</span>。单位：瓦特（W）。汽车上坡：P一定时v减小F增大。', tag:'区分' },
+        { icon:'⚖️', title:'杠杆', content:'<span class="formula">F₁L₁ = F₂L₂</span>。<strong>省力杠杆</strong>（L₁>L₂，撬棍）：省力费距。<strong>费力杠杆</strong>（L₁<L₂，镊子）：费力省距。<strong>等臂</strong>（天平）。', tag:'常考' },
+        { icon:'🔄', title:'滑轮', content:'<strong>定滑轮</strong>：不省力，改变方向。<strong>动滑轮</strong>：省一半力。<strong>滑轮组</strong>：<span class="formula">F = G/n</span>。<strong>奇动偶定</strong>绕绳。<span class="formula">s = nh</span>', tag:'必考计算' },
+        { icon:'📈', title:'机械效率', content:'<span class="formula">η = W<sub>有</sub>/W<sub>总</sub> × 100%</span>。η<100%。<strong>提高</strong>：减小动滑轮重、减小摩擦。', tag:'公式' },
+        { icon:'🏔️', title:'动能与势能', content:'<strong>动能</strong>：与质量、速度有关。<strong>重力势能</strong>：与质量、高度有关。<strong>弹性势能</strong>：与弹性形变有关。<strong>机械能守恒</strong>：只有动能势能转化时总量不变。', tag:'重难点' },
+    ]},
+    { id:'rene', num:'14', title:'热和能', icon:'🔥', desc:'分子动理论、内能、比热容、热机。',
+      cards:[
+        { icon:'🔬', title:'分子动理论', content:'①物质由分子组成②分子不停做无规则运动（扩散）③分子间有引力和斥力。固体：分子间距小作用力强。气体：间距大作用力弱。' },
+        { icon:'🔥', title:'内能', content:'分子动能+分子势能。<strong>改变方式</strong>：<strong>做功</strong>（转化）和<strong>热传递</strong>（转移），两者<strong>等效</strong>。<strong>热量</strong>是过程量，不能说"含有热量"。', tag:'易错概念' },
+        { icon:'🌡️', title:'比热容', content:'<span class="formula">Q = cmΔt</span>。<strong>水的比热容最大</strong>：<span class="formula">4.2 × 10³ J/(kg·℃)</span>。比热容是物质属性，与质量无关。', tag:'核心公式' },
+        { icon:'🚗', title:'热机四冲程', content:'①吸气②压缩（机械→内能）③做功（内能→机械能，<strong>唯一对外做功</strong>）④排气。一个循环：活塞往复2次，曲轴转2圈，做功1次。', tag:'必考' },
+        { icon:'💡', title:'热值与能量守恒', content:'<span class="formula">Q = mq</span>。<strong>能量守恒</strong>：能量不会凭空产生或消失。<strong>永动机不可能</strong>：违背能量守恒。', tag:'重要概念' },
+    ]},
+];
+
+// 合并使用
+const chapters = grade8Chapters.concat(grade9Chapters);
+
+// ══ 题库 ══
+const qBankGrade8 = [
+    // ══ 声现象 ══
+    { q: '声音在下列哪种介质中传播速度最快？', opts: ['空气', '水', '真空', '铁轨'], ans: 3 },
+    { q: '下列哪种现象不能说明分子在做无规则运动？', opts: ['闻到花香', '扫地时尘土飞扬', '红墨水扩散', '墙内开花墙外香'], ans: 1 },
+    { q: '关于声现象，错误的是？', opts: ['"闻其声知其人"因音色不同', '"响鼓重锤"说明振幅大响度大', '"隔墙有耳"说明固体传声', '"低声细语"指音调低'], ans: 3, explain: '"低声细语"指响度小。' },
+    { q: '下列说法正确的是？', opts: ['真空不能传声', '声音在空气中传播最快', '次声波人耳能听到', '超声波的频率低于20Hz'], ans: 0 },
+    { q: '声呐探测海底用超声波的什么特点？', opts: ['频率高', '方向性好', '响度大', '音调高'], ans: 1 },
+    { q: '下列做法属于在声源处控制噪声的是？', opts: ['戴耳塞', '安装隔音墙', '禁止鸣笛', '种树'], ans: 2 },
+    { q: '人们听到声音的条件不包括？', opts: ['有发声体', '有介质', '有光', '有接收声音的耳朵'], ans: 2 },
+    { q: '声音在15℃空气中传播速度约为？', opts: ['34m/s', '340m/s', '3400m/s', '3×10⁸m/s'], ans: 1 },
+    { q: '蝴蝶翅膀振动频率约5Hz，这是？', opts: ['超声波', '次声波', '可听声', '噪声'], ans: 1 },
+    { q: '将正在发声的闹钟放入玻璃罩，抽气过程中声音变小，说明？', opts: ['真空能传声', '声音传播需要介质', '闹钟不响了', '玻璃罩妨碍发声'], ans: 1 },
+    { q: '音调高的声音特点是？', opts: ['振幅大', '频率高', '传播快', '响度大'], ans: 1 },
+    { q: '"震耳欲聋"主要描述的是？', opts: ['音调高', '响度大', '音色好', '频率高'], ans: 1 },
+    { q: '男低音歌手与女高音歌手，女高音的特点是？', opts: ['响度大', '音调高', '音色好', '振幅大'], ans: 1 },
+    { q: '在月球上宇航员不能直接交谈的原因是？', opts: ['没有空气传声', '有引力', '温度太低', '有辐射'], ans: 0 },
+    { q: '人们根据什么区分不同乐器？', opts: ['响度', '音调', '音色', '频率'], ans: 2 },
+    // ══ 光现象 ══
+    { q: '一束光从空气斜射入水中，折射角与入射角的关系是？', opts: ['折射角 > 入射角', '折射角 < 入射角', '相等', '无法确定'], ans: 1 },
+    { q: '下列属于光的反射现象的是？', opts: ['小孔成像', '水中倒影', '海市蜃楼', '彩虹'], ans: 1 },
+    { q: '下列几种说法中正确的是？', opts: ['月亮是光源', '太阳是光源', '萤火虫不是光源', '发光物体叫光源'], ans: 1 },
+    { q: '一束平行光照在平面镜上，反射光是？', opts: ['向各方向均匀反射', '仍然平行', '会聚', '发散'], ans: 1 },
+    { q: '下列现象用光的折射解释的是？', opts: ['影子', '水中筷子变弯', '照镜子', '潜望镜'], ans: 1 },
+    { q: '下列四幅图中属于光的直线传播的是？', opts: ['水中倒影', '海市蜃楼', '小孔成像', '彩虹'], ans: 2 },
+    { q: '下列现象属于光的色散的是？', opts: ['水中倒影', '小孔成像', '雨后彩虹', '照镜子'], ans: 2 },
+    { q: '池水看起来变浅是由于光的什么现象？', opts: ['直线传播', '反射', '折射', '色散'], ans: 2 },
+    { q: '下列关于平面镜成像的说法正确的是？', opts: ['像比物小', '像是实像', '像与物到镜面距离相等', '像是倒立的'], ans: 2 },
+    { q: '光的三原色是？', opts: ['红黄蓝', '红绿蓝', '红绿紫', '红橙黄'], ans: 1 },
+    { q: '小孔成像成的是？', opts: ['正立虚像', '倒立实像', '正立实像', '倒立虚像'], ans: 1 },
+    { q: '黑板反光属于什么反射？', opts: ['漫反射', '镜面反射', '折射', '色散'], ans: 1 },
+    { q: '人从远处走近平面镜，镜中像的大小？', opts: ['变大', '变小', '不变', '先大后小'], ans: 2 },
+    { q: '红外线的主要特性是？', opts: ['杀菌', '荧光效应', '热效应', '化学效应'], ans: 2 },
+    { q: '紫外线能使什么物质发光？', opts: ['红外线', '荧光物质', '紫外线', '可见光'], ans: 1 },
+    { q: '人看到池水变浅，是光的什么现象？', opts: ['直线传播', '反射', '折射', '色散'], ans: 2 },
+    { q: '下列不是光沿直线传播现象的是？', opts: ['影子', '日食', '水中倒影', '月食'], ans: 2 },
+    { q: '光的反射定律中，反射角与入射角的关系是？', opts: ['反射角>入射角', '反射角<入射角', '反射角=入射角', '无关系'], ans: 2 },
+    { q: '红光照到白纸上，纸的颜色是？', opts: ['白色', '红色', '黑色', '粉色'], ans: 1 },
+    { q: '潜水员从水中看岸上的树，感觉树？', opts: ['变矮了', '变高了', '不变', '变歪了'], ans: 1 },
+    // ══ 透镜 ══
+    { q: '凸透镜的焦距为10cm，物体放在距透镜25cm处，成像情况是？', opts: ['正立放大虚像', '倒立缩小实像', '倒立放大实像', '不成像'], ans: 1, explain: 'u=25cm>2f=20cm，成倒立缩小实像。' },
+    { q: '一个物体放在凸透镜前，在光屏上得到倒立等大的像，则物距与焦距的关系是？', opts: ['u < f', 'u = f', 'u = 2f', 'u > 2f'], ans: 2 },
+    { q: '一个物体通过凸透镜成倒立缩小的像，则物体放在？', opts: ['焦距以内', '一倍与二倍焦距之间', '二倍焦距以外', '焦点上'], ans: 2 },
+    { q: '小明用显微镜发现物像模糊，应调？', opts: ['反光镜', '光圈', '粗准焦螺旋', '细准焦螺旋'], ans: 3 },
+    { q: '近视眼应佩戴什么透镜矫正？', opts: ['凸透镜', '凹透镜', '平面镜', '凸面镜'], ans: 1 },
+    { q: '远视眼应佩戴什么透镜？', opts: ['凸透镜', '凹透镜', '平面镜', '凹面镜'], ans: 0 },
+    { q: '放大镜的成像原理是？', opts: ['u>2f', 'u=2f', 'f<u<2f', 'u<f'], ans: 3 },
+    { q: '照相机的成像原理是？', opts: ['u>2f', 'u=2f', 'f<u<2f', 'u<f'], ans: 0 },
+    { q: '用照相机拍近景时镜头应？', opts: ['前伸', '后缩', '不动', '取下'], ans: 0 },
+    { q: '凸透镜对光线的作用是？', opts: ['发散', '会聚', '反射', '折射'], ans: 1 },
+    { q: '凹透镜对光线的作用是？', opts: ['发散', '会聚', '反射', '折射'], ans: 0 },
+    { q: '用一个焦距为10cm的放大镜看邮票，邮票到放大镜的距离应？', opts: ['大于20cm', '等于10cm', '小于10cm', '在10~20cm间'], ans: 2 },
+    { q: '把物体放在凸透镜前20cm处，在另一侧光屏上得到等大的像，焦距为？', opts: ['5cm', '10cm', '15cm', '20cm'], ans: 1, explain: 'u=v=2f时成等大实像，f=10cm。' },
+    { q: '用投影仪时，投影片应如何放？', opts: ['正放', '倒放', '侧放', '随便放'], ans: 1 },
+    { q: '人的眼睛的晶状体相当于？', opts: ['凹透镜', '凸透镜', '平面镜', '凹面镜'], ans: 1 },
+    { q: '显微镜的目镜和物镜都是？', opts: ['凸透镜', '凹透镜', '平面镜', '三棱镜'], ans: 0 },
+    // ══ 物态变化 ══
+    { q: '下列物态变化中需要吸热的是？', opts: ['霜的形成', '雾的形成', '露珠的形成', '冰雪消融'], ans: 3 },
+    { q: '夏天从冰箱拿出的玻璃瓶外壁出现小水珠，属于哪种物态变化？', opts: ['熔化', '汽化', '液化', '凝华'], ans: 2 },
+    { q: '晶体熔化时的特点是？', opts: ['吸热温度升高', '吸热温度不变', '放热温度降低', '放热温度不变'], ans: 1 },
+    { q: '一块冰熔化成水后，下列说法正确的是？', opts: ['质量变大', '体积变大', '密度变大', '质量变小'], ans: 2, explain: '冰熔化成水质量不变，密度变大所以体积变小。' },
+    { q: '下列说法正确的是？', opts: ['蒸发只在液体表面进行', '沸腾只在液体内部进行', '蒸发需要达到一定温度', '沸腾不吸热'], ans: 0 },
+    { q: '下列能使蒸发加快的是？', opts: ['给水果套袋', '用保鲜膜包菜', '把湿衣服展开', '给植物浇水'], ans: 2 },
+    { q: '冰在熔化过程中，温度将？', opts: ['升高', '降低', '不变', '先升高后降低'], ans: 2 },
+    { q: '体温计使用前要甩几下，目的是？', opts: ['使液柱回缩', '提高精度', '消毒', '防止爆裂'], ans: 0 },
+    { q: '以下温度中最接近25℃的是？', opts: ['冰水混合物', '健康人的体温', '让人舒适的房间温度', '沸水'], ans: 2 },
+    { q: '霜的形成属于哪种物态变化？', opts: ['凝固', '液化', '凝华', '凝固'], ans: 2 },
+    { q: '白气是什么？', opts: ['水蒸气', '小水珠', '二氧化碳', '雾'], ans: 1 },
+    { q: '标准大气压下水的沸点是？', opts: ['80℃', '90℃', '100℃', '120℃'], ans: 2 },
+    { q: '影响蒸发快慢的因素不包括？', opts: ['温度', '表面积', '空气流速', '质量'], ans: 3 },
+    { q: '下列属于非晶体的是？', opts: ['冰', '海波', '玻璃', '铁'], ans: 2 },
+    { q: '高压锅利用了沸点与什么的关系？', opts: ['温度', '气压', '体积', '密度'], ans: 1 },
+    { q: '干冰用于人工降雨利用了干冰的？', opts: ['熔化吸热', '升华吸热', '汽化吸热', '液化放热'], ans: 1 },
+    // ══ 电流和电路 ══
+    { q: '三个完全相同的瓶子装等体积的水盐水和酒精，最重的是？', opts: ['水', '盐水', '酒精', '一样重'], ans: 1, explain: '盐水密度最大。' },
+    { q: '下列物体中属于绝缘体的是？', opts: ['铁钉', '人体', '大地', '橡胶手套'], ans: 3 },
+    { q: '在串联电路中，下列说法正确的是？', opts: ['电流各处相等', '电压处处相等', '各用电器互不影响', '电流有多条路径'], ans: 0 },
+    { q: '下列材料属于导体的是？', opts: ['橡胶', '塑料', '铜', '陶瓷'], ans: 2 },
+    { q: '用毛皮摩擦橡胶棒，橡胶棒带的电荷是？', opts: ['正电荷', '负电荷', '不带电', '无法确定'], ans: 1 },
+    { q: '两灯串联，一灯坏了另一灯？', opts: ['更亮', '不亮', '亮度不变', '变暗'], ans: 1 },
+    { q: '用丝绸摩擦过的玻璃棒靠近轻小纸屑被吸引说明？', opts: ['玻璃棒带了电', '纸屑带了电', '两者都带电', '玻璃棒有磁性'], ans: 0 },
+    { q: '电压的单位是？', opts: ['安培', '欧姆', '伏特', '瓦特'], ans: 2 },
+    { q: '电流的单位是？', opts: ['伏特', '安培', '欧姆', '瓦特'], ans: 1 },
+    { q: '用电器正常工作的电压叫？', opts: ['实际电压', '额定电压', '电源电压', '工作电压'], ans: 1 },
+    { q: '串联电路中电流有几条路径？', opts: ['一条', '两条', '多条', '无法确定'], ans: 0 },
+    { q: '并联电路中各支路电流的关系？', opts: ['相等', '之和等于干路电流', '之差等于干路电流', '无关'], ans: 1 },
+    { q: '摩擦起电的实质是？', opts: ['创造了电荷', '电子的转移', '质子的转移', '中子的转移'], ans: 1 },
+    { q: '家庭电路中各用电器是？', opts: ['串联', '并联', '混联', '先并后串'], ans: 1 },
+    { q: '电流表不能直接接在电源两极是因为？', opts: ['会短路', '会断路', '会烧表', '电压太低'], ans: 2 },
+    // ══ 电压和电阻 ══
+    { q: '滑动变阻器改变电阻的原理是改变？', opts: ['材料', '横截面积', '温度', '接入电路的长度'], ans: 3 },
+    { q: '导体电阻的大小与下列哪个无关？', opts: ['材料', '长度', '横截面积', '电压'], ans: 3 },
+    { q: '串联电路的电压规律是？', opts: ['各处电压相等', '总电压等于各用电器电压之和', '各用电器电压与电阻成反比', '无法确定'], ans: 1 },
+    { q: '并联电路的电压规律是？', opts: ['各支路电压相等', '各支路电压之和等于总电压', '各支路电压与电阻成正比', '无法确定'], ans: 0 },
+    { q: '家庭电路的电压是？', opts: ['110V', '220V', '36V', '380V'], ans: 1 },
+    { q: '一节干电池的电压是？', opts: ['1.5V', '2V', '3V', '4.5V'], ans: 0 },
+    { q: '对人体安全电压不高于？', opts: ['12V', '24V', '36V', '48V'], ans: 2 },
+    { q: '滑动变阻器接法应遵循？', opts: ['两上', '两下', '一上一下', '随便接'], ans: 2 },
+    { q: '影响导体电阻大小的因素不包括？', opts: ['材料', '温度', '电流', '长度'], ans: 2 },
+    { q: '将一根导线拉长后，电阻将？', opts: ['变大', '变小', '不变', '无法确定'], ans: 0 },
+    { q: '电压表应与被测电路？', opts: ['串联', '并联', '混联', '任意连接'], ans: 1 },
+    { q: '绝缘体不易导电是因为？', opts: ['没有电子', '自由电荷很少', '电子很少', '电子被束缚'], ans: 1 },
+    { q: '半导体材料不包括？', opts: ['硅', '锗', '铜', '砷化镓'], ans: 2 },
+    { q: '串联电路中电阻越大的用电器分得的电压？', opts: ['越大', '越小', '不变', '无法确定'], ans: 0 },
+    { q: '并联电路中电阻越大的支路电流？', opts: ['越大', '越小', '不变', '无法确定'], ans: 1 },
+];
+
+const qBankGrade9 = [
+    // ══ 欧姆定律 ══
+    { q: '一根导线两端电压为4V时电流0.2A，电压增至8V时电流为？', opts: ['0.1A', '0.2A', '0.4A', '0.8A'], ans: 2, explain: 'R=4/0.2=20Ω，I=8/20=0.4A。' },
+    { q: '两个电阻R₁=6Ω、R₂=4Ω串联，电压比U₁:U₂为？', opts: ['2:3', '3:2', '1:1', '4:3'], ans: 1, explain: 'U₁:U₂=R₁:R₂=6:4=3:2。' },
+    { q: 'A的电阻是B的2倍，并联在电路中，电流比IA:IB为？', opts: ['2:1', '1:2', '1:1', '4:1'], ans: 1, explain: '并联电压相等，IA:IB=RB:RA=1:2。' },
+    { q: '一个标有"10Ω 0.5A"的电阻，两端最大电压为？', opts: ['5V', '10V', '15V', '20V'], ans: 0, explain: 'U=IR=0.5×10=5V。' },
+    { q: '一段铜线和镍铬线长度横截面积相同，串联后？', opts: ['铜线电流大', '镍铬电流大', '电流一样大', '无法比较'], ans: 2 },
+    { q: '欧姆定律的表达式是？', opts: ['I=U/R', 'U=IR', 'R=U/I', '以上都是'], ans: 3 },
+    { q: '两个10Ω的电阻串联，总电阻是？', opts: ['5Ω', '10Ω', '20Ω', '100Ω'], ans: 2 },
+    { q: '两个10Ω的电阻并联，总电阻是？', opts: ['5Ω', '10Ω', '20Ω', '100Ω'], ans: 0 },
+    { q: '当导体两端电压为0时，导体的电阻？', opts: ['为0', '不变', '变大', '变小'], ans: 1 },
+    { q: '电阻R₁=3Ω、R₂=6Ω并联，干路总电阻是？', opts: ['2Ω', '3Ω', '9Ω', '18Ω'], ans: 0, explain: 'R=3×6/(3+6)=18/9=2Ω。' },
+    { q: '串联电路中电流和电压的关系是？', opts: ['I相等U分配', 'U相等I分配', 'IU都相等', 'IU都分配'], ans: 0 },
+    { q: '伏安法测电阻的原理是？', opts: ['I=U/R', 'R=U/I', 'U=IR', 'P=UI'], ans: 1 },
+    { q: '如图电路，R₁断路则电压表示数将？', opts: ['变大', '变小', '变为0', '变为电源电压'], ans: 3 },
+    { q: '串联电路中，一个电阻变大，总电阻将？', opts: ['变大', '变小', '不变', '无法确定'], ans: 0 },
+    { q: '并联电路中，一个电阻变大，总电阻将？', opts: ['变大', '变小', '不变', '无法确定'], ans: 0 },
+    // ══ 电功率 ══
+    { q: '标有"6V 3W"的灯泡接在3V电路中，实际功率是？', opts: ['0.75W', '1.5W', '3W', '6W'], ans: 0, explain: 'R=36/3=12Ω，P实=9/12=0.75W。' },
+    { q: '标有"12V 12W"和"12V 6W"的灯并联在12V电路中，干路电流为？', opts: ['0.5A', '1A', '1.5A', '2A'], ans: 2, explain: 'I=12/12+6/12=1.5A。' },
+    { q: '"6V 3W"和"6V 6W"的灯串联在6V电路中，较亮的是？', opts: ['3W的', '6W的', '一样亮', '都不亮'], ans: 0, explain: '串联电流相等，R=U²/P，3W的R=12Ω>6Ω，P=I²R，3W的更亮。' },
+    { q: '下列电器利用电流热效应的是？', opts: ['电风扇', '洗衣机', '电饭煲', '电视机'], ans: 2 },
+    { q: '电功率的单位是？', opts: ['焦耳', '瓦特', '伏特', '安培'], ans: 1 },
+    { q: '电能表是用来测量什么的？', opts: ['电流', '电压', '电阻', '电能'], ans: 3 },
+    { q: '1度电等于多少焦耳？', opts: ['3.6×10³J', '3.6×10⁴J', '3.6×10⁵J', '3.6×10⁶J'], ans: 3 },
+    { q: '电功率P=UI中，U和I的单位是？', opts: ['V和A', 'V和mA', 'mV和A', 'kV和A'], ans: 0 },
+    { q: '额定功率和实际功率的关系？', opts: ['一定相等', '不一定相等', '额定功率大', '实际功率大'], ans: 1 },
+    { q: '灯L₁"220V 40W"和L₂"220V 100W"，正常工作时谁更亮？', opts: ['L₁', 'L₂', '一样亮', '都不亮'], ans: 1 },
+    { q: '保险丝的作用是？', opts: ['省电', '防止触电', '电流过大时熔断保护电路', '测量电流'], ans: 2 },
+    { q: '家庭电路中三孔插座的接线是？', opts: ['左火右零上地', '左零右火上地', '左地右零上火', '随便接'], ans: 1 },
+    { q: '保险丝不能用什么代替？', opts: ['铜丝', '铅丝', '铁丝', '铜丝和铁丝'], ans: 3 },
+    { q: '电热器是利用什么工作的？', opts: ['电流磁效应', '电流热效应', '电磁感应', '电流化学效应'], ans: 1 },
+    { q: '两个电阻串联，功率比与电阻比的关系是？', opts: ['P₁:P₂=R₁:R₂', 'P₁:P₂=R₂:R₁', 'P₁:P₂=1:1', '无法确定'], ans: 0 },
+    // ══ 电与磁 ══
+    { q: '下列关于电磁现象正确的是？', opts: ['发电机利用电流磁效应', '电动机利用电磁感应', '电磁感应是法拉第发现的', '通电螺线管像蹄形磁铁'], ans: 2 },
+    { q: '下列设备利用电磁感应原理的是？', opts: ['电铃', '发电机', '电磁起重机', '电动机'], ans: 1 },
+    { q: '奥斯特实验证明了？', opts: ['磁能生电', '电能生磁', '磁能生力', '力能生电'], ans: 1 },
+    { q: '通电螺线管磁性强弱与什么无关？', opts: ['电流大小', '线圈匝数', '有无铁芯', '线圈长度'], ans: 3 },
+    { q: '电动机工作时能量转化是？', opts: ['电能→机械能', '机械能→电能', '电能→内能', '机械能→内能'], ans: 0 },
+    { q: '发电机的原理是？', opts: ['电流磁效应', '电磁感应', '磁场对电流的作用', '电流热效应'], ans: 1 },
+    { q: '磁体上磁性最强的部分叫？', opts: ['磁极', '磁感线', '磁场', '磁化'], ans: 0 },
+    { q: '磁感线是从磁体的什么极出发到什么极？', opts: ['N到S', 'S到N', 'N到N', 'S到S'], ans: 0 },
+    { q: '地球的南磁极在地理的什么方向？', opts: ['南极附近', '北极附近', '赤道', '中纬度'], ans: 1 },
+    { q: '电磁起重机利用了电磁铁的什么特性？', opts: ['磁极可改', '磁性强弱可调', '磁性有无可控', '以上都是'], ans: 3 },
+    { q: '直流电动机的换向器作用是？', opts: ['改变磁场方向', '改变电流方向', '改变电压', '改变转速'], ans: 1 },
+    { q: '电磁感应现象是谁发现的？', opts: ['奥斯特', '法拉第', '牛顿', '安培'], ans: 1 },
+    { q: '交流电的频率为50Hz，每秒方向改变多少次？', opts: ['50次', '100次', '200次', '25次'], ans: 1 },
+    { q: '电磁铁的磁极方向可用什么判断？', opts: ['左手定则', '右手螺旋定则', '右手定则', '左手螺旋定则'], ans: 1 },
+    { q: '电铃中哪个部件利用了电磁铁？', opts: ['弹簧片', '铃锤', '电磁铁', '外壳'], ans: 2 },
+    // ══ 运动和力 ══
+    { q: '关于惯性正确的是？', opts: ['静止物体才有惯性', '运动物体才有惯性', '一切物体都有惯性', '速度越大惯性越大'], ans: 2 },
+    { q: '下列关于力和运动的关系正确的是？', opts: ['受力一定运动', '不受力一定静止', '力维持运动', '力改变运动状态'], ans: 3 },
+    { q: '小车在水平面受100N拉力匀速运动，摩擦力为？', opts: ['0', '50N', '100N', '200N'], ans: 2 },
+    { q: '跳远运动员助跑是为了？', opts: ['增大惯性', '减小惯性', '利用惯性', '消除惯性'], ans: 2 },
+    { q: '下列能增大摩擦的是？', opts: ['加润滑油', '装滚珠', '鞋底刻花纹', '滑动改滚动'], ans: 2 },
+    { q: '二力平衡的条件中不包括？', opts: ['大小相等', '方向相同', '作用在同一直线', '作用在同一物体'], ans: 1 },
+    { q: '一个物体匀速直线运动，受到的合力？', opts: ['不为0', '为0', '越来越大', '越来越小'], ans: 1 },
+    { q: '速度的单位换算，1m/s等于多少km/h？', opts: ['3.6', '1', '36', '360'], ans: 0 },
+    { q: '下列哪个不是力的单位？', opts: ['牛顿', '千克', 'N', 'kg·m/s²'], ans: 1 },
+    { q: '用弹簧测力计测重力时，物体处于什么状态？', opts: ['运动', '静止', '加速', '减速'], ans: 1 },
+    { q: '物理课本在桌面上静止，受到的平衡力是？', opts: ['重力和支持力', '重力和压力', '压力和重力', '支持力和压力'], ans: 0 },
+    { q: '滑动摩擦力大小与什么因素有关？', opts: ['接触面积', '速度', '压力', '质量'], ans: 2 },
+    { q: '下列增大摩擦的方法正确的是？', opts: ['轴承加滚珠', '冰面撒煤渣', '给机器加润滑油', '磁悬浮'], ans: 1 },
+    { q: '作用力与反作用力的关系是？', opts: ['大小相等方向相反作用在同物体', '大小相等方向相反作用在不同物体', '大小不等方向相反', '大小相等方向相同'], ans: 1 },
+    { q: '一辆汽车匀速上坡时，它的动能和重力势能变化？', opts: ['动能增大势能增大', '动能不变势能增大', '动能减小势能增大', '动能势能都不变'], ans: 1 },
+    // ══ 压强 ══
+    { q: '下列做法属于减小压强的是？', opts: ['刀磨锋利', '书包带宽', '图钉尖细', '压路机碾子重'], ans: 1 },
+    { q: '质量为60kg的人每只脚面积200cm²，对地面压强约？', opts: ['3000Pa', '15000Pa', '30000Pa', '60000Pa'], ans: 1, explain: 'p=600/(2×0.02)=15000Pa。' },
+    { q: '两个容器等质量水和酒精深度相同，容器底压强关系？', opts: ['水大', '酒精大', '一样大', '无法比'], ans: 0, explain: 'p=ρgh，ρ水>ρ酒精。' },
+    { q: '液体压强的公式是？', opts: ['p=F/S', 'p=ρgh', 'p=mgh', 'p=FS'], ans: 1 },
+    { q: '下列哪个实验证明大气压存在？', opts: ['马德堡半球实验', '托里拆利实验', '牛顿实验', '奥斯特实验'], ans: 0 },
+    { q: '1标准大气压相当于多高水银柱产生的压强？', opts: ['76cm', '76mm', '76dm', '10m'], ans: 0 },
+    { q: '大气压随高度的增加而？', opts: ['增大', '减小', '不变', '先增后减'], ans: 1 },
+    { q: '飞机机翼产生升力的原因是？', opts: ['上表面流速大压强小', '上表面流速小压强大', '上下表面流速相同', '重力小'], ans: 0 },
+    { q: '连通器的应用不包括？', opts: ['茶壶', '船闸', '抽水机', '水位计'], ans: 2 },
+    { q: '下列能说明流体流速越大压强越小的是？', opts: ['热气球升空', '火车站安全线', '潜水艇沉浮', '高压锅煮饭'], ans: 1 },
+    { q: '甲物体对地面的压力比乙大，但甲产生的压强可能比乙小，因为？', opts: ['甲的质量小', '甲的受力面积大', '甲速度大', '甲高度高'], ans: 1 },
+    { q: '将一个未装满水的瓶子倒过来，水对瓶盖的压强将？', opts: ['变大', '变小', '不变', '无法确定'], ans: 0 },
+    { q: '高压锅利用了沸点与气压的关系，气压越大沸点？', opts: ['越低', '越高', '不变', '先低后高'], ans: 1 },
+    { q: '书包带做得很宽是为了？', opts: ['增大压强', '减小压强', '增大压力', '减小压力'], ans: 1 },
+    { q: '三峡船闸利用了哪个原理？', opts: ['连通器', '虹吸', '大气压', '液压'], ans: 0 },
+    // ══ 浮力 ══
+    { q: '一个重10N物体浸没水中，弹簧测力计示数6N，浮力为？', opts: ['4N', '6N', '10N', '16N'], ans: 0, explain: 'F浮=G-F示。' },
+    { q: '鸡蛋在水中下沉在盐水中悬浮，浮力关系是？', opts: ['水中大', '盐水中大', '一样大', '无法比较'], ans: 1, explain: '水中下沉F浮<G，盐水悬浮F浮=G。' },
+    { q: '两个相同物体分别放入水和盐水中都漂浮，受到的浮力？', opts: ['水中大', '盐水中大', '一样大', '无法比较'], ans: 2, explain: '漂浮F浮=G，两物等重。' },
+    { q: '将小石块放入水中沉底，因为？', opts: ['不受浮力', '密度大于水', '质量太大', '没有压力差'], ans: 1 },
+    { q: '阿基米德原理的公式是？', opts: ['F浮=G物', 'F浮=ρ液gV排', 'F浮=ρ物gV物', 'F浮=mg'], ans: 1 },
+    { q: '轮船从河里开到海里，浮力？', opts: ['变大', '变小', '不变', '先大后小'], ans: 2 },
+    { q: '潜水艇靠什么实现浮沉？', opts: ['改变浮力', '改变自身重力', '改变体积', '改变密度'], ans: 1 },
+    { q: '物体漂浮时浮力和重力的关系是？', opts: ['F浮>G', 'F浮=G', 'F浮<G', 'F浮=0'], ans: 1 },
+    { q: '体积相同的铁块和木块浸没水中，谁受的浮力大？', opts: ['铁块', '木块', '一样大', '无法比'], ans: 2, explain: 'V排相同，ρ液相同，F浮相等。' },
+    { q: '浮力产生的原因是？', opts: ['液体对物体向上向下的压力差', '液体对物体的压力', '物体的重力', '液体的重力'], ans: 0 },
+    { q: '质量相同的铁块和铝块浸没水中，谁受的浮力大？', opts: ['铁块大', '铝块大', '一样大', '无法比'], ans: 1, explain: '铁密度大体积小，V排小浮力小。' },
+    { q: '同一物体在液体中下沉说明？', opts: ['ρ液>ρ物', 'ρ液<ρ物', 'ρ液=ρ物', '无法判断'], ans: 1 },
+    { q: '同一物体在液体中上浮说明？', opts: ['ρ液>ρ物', 'ρ液<ρ物', 'ρ液=ρ物', '无法判断'], ans: 0 },
+    { q: '将篮球按压入水中，松手后篮球上浮，这是因为？', opts: ['篮球密度大于水', '篮球受到竖直向上的浮力大于重力', '篮球质量小', '篮球体积小'], ans: 1 },
+    { q: '一艘轮船的排水量为10000t，它受到的浮力是？', opts: ['10⁴N', '10⁵N', '10⁷N', '10⁸N'], ans: 3, explain: 'F浮=G排=1×10⁷kg×10N/kg=10⁸N。' },
+    // ══ 功和机械能 ══
+    { q: '下列属于省力杠杆的是？', opts: ['钓鱼竿', '镊子', '扳手', '筷子'], ans: 2 },
+    { q: '下列属于费力杠杆的是？', opts: ['撬棍', '天平', '镊子', '扳手'], ans: 2 },
+    { q: '一个物体从斜面滑下（忽略摩擦），机械能如何变化？', opts: ['增大', '减小', '不变', '先减后增'], ans: 2, explain: '机械能守恒。' },
+    { q: '用滑轮组提升重物能提高机械效率的是？', opts: ['增加提升高度', '增大提升速度', '减小动滑轮重', '增加定滑轮重'], ans: 2 },
+    { q: '质量为2m速度为½v的物体的动能是质量为m速度为v的几倍？', opts: ['0.25', '0.5', '1', '2'], ans: 1, explain: 'Ek=½×2m×(½v)²=½mv²×0.5。' },
+    { q: '甲物体动能是乙的2倍，还需什么才能比较做功本领？', opts: ['质量', '速度', '高度', '时间'], ans: 0 },
+    { q: '一只铅球自由下落（忽略空气阻力），机械能将？', opts: ['增大', '减小', '不变', '先减后增'], ans: 2 },
+    { q: '杠杆平衡条件是？', opts: ['F₁=F₂', 'F₁L₁=F₂L₂', 'F₁L₂=F₂L₁', 'L₁=L₂'], ans: 1 },
+    { q: '定滑轮的特点是？', opts: ['省力', '改变方向', '省距离', '省功'], ans: 1 },
+    { q: '动滑轮能省多少力？', opts: ['1/2', '1/3', '1/4', '不省力'], ans: 0 },
+    { q: '功率是用来描述什么的物理量？', opts: ['做功多少', '做功快慢', '力的大小', '距离长短'], ans: 1 },
+    { q: '重力势能的大小与什么有关？', opts: ['质量和速度', '质量和高度', '速度和高度', '速度和时间'], ans: 1 },
+    { q: '弹性势能的大小与什么有关？', opts: ['质量', '高度', '弹性形变程度', '速度'], ans: 2 },
+    { q: '斜面越长越？', opts: ['省力', '费力', '省功', '费功'], ans: 0 },
+    { q: '机械效率η的计算公式是？', opts: ['W有/W总', 'W总/W有', 'P有/P总', 'W有×W总'], ans: 0 },
+    // ══ 热和能 ══
+    { q: '关于温度热量和内能正确的是？', opts: ['温度高的物体热量多', '温度升高一定吸热', '内能增加温度一定升高', '温度升高内能增加'], ans: 3 },
+    { q: '关于比热容正确的是？', opts: ['沿海昼夜温差大因水比热大', '比热容大的物质吸热多', '比热容是属性与质量无关', '冰和水比热容相同'], ans: 2 },
+    { q: '下列现象通过做功改变内能的是？', opts: ['热水袋取暖', '钻木取火', '晒太阳', '冰袋降温'], ans: 1 },
+    { q: '关于核能说法正确的是？', opts: ['核电站用核聚变', '原子弹用核聚变', '氢弹用核聚变', '核反应堆可控聚变'], ans: 2 },
+    { q: '下列能源中属于可再生能源的是？', opts: ['煤', '石油', '天然气', '太阳能'], ans: 3 },
+    { q: '下列关于热机说法正确的是？', opts: ['做功冲程内能→机械能', '压缩冲程内能→机械能', '汽油机顶部有喷油嘴', '柴油机有火花塞'], ans: 0 },
+    { q: '四冲程汽油机中哪个冲程对外做功？', opts: ['吸气', '压缩', '做功', '排气'], ans: 2 },
+    { q: '水的比热容是？', opts: ['2.1×10³J/(kg·℃)', '4.2×10³J/(kg·℃)', '4.2×10⁴J/(kg·℃)', '1.0×10³J/(kg·℃)'], ans: 1 },
+    { q: '分子动理论不包括？', opts: ['物质由分子组成', '分子不停做无规则运动', '分子间有间隔', '分子间只有引力'], ans: 3 },
+    { q: '扩散现象说明分子在？', opts: ['静止', '做无规则运动', '做有规则运动', '只做振动'], ans: 1 },
+    { q: '热量是从什么部分传向什么部分？', opts: ['高温传向低温', '低温传向高温', '内能大的传向内能小的', '任意方向'], ans: 0 },
+    { q: '改变物体内能的两种方式是？', opts: ['做功和热传递', '做功和加热', '加热和冷却', '摩擦和压缩'], ans: 0 },
+    { q: '热机中把内能转化为机械能的是？', opts: ['吸气冲程', '压缩冲程', '做功冲程', '排气冲程'], ans: 2 },
+    { q: '能量守恒定律说明？', opts: ['能量会消失', '能量会凭空产生', '能量总量不变', '能量可以创造'], ans: 2 },
+    { q: '煤石油天然气属于？', opts: ['可再生能源', '不可再生能源', '二次能源', '新能源'], ans: 1 },
+];
+
+// ══ 渲染 ══
+let currentGrade = 8;
+
+function renderNav() {
+    const nav = document.getElementById('navInner');
+    nav.innerHTML = '';
+    const chs = currentGrade === 8 ? grade8Chapters : grade9Chapters;
+    chs.forEach((ch, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'nav-btn' + (idx === 0 ? ' active' : '');
+        btn.textContent = ch.icon + ' ' + ch.title;
+        btn.dataset.target = ch.id;
+        btn.addEventListener('click', () => {
+            document.getElementById(ch.id).scrollIntoView({ behavior:'smooth', block:'start' });
+            updateActiveNav(ch.id);
+        });
+        nav.appendChild(btn);
+    });
+    const qb = document.createElement('button');
+    qb.className = 'nav-btn';
+    qb.textContent = '📝 答题';
+    qb.dataset.target = 'quizSection';
+    qb.addEventListener('click', () => {
+        document.getElementById('quizSection').scrollIntoView({ behavior:'smooth', block:'start' });
+        updateActiveNav('quizSection');
+    });
+    nav.appendChild(qb);
+
+    // 错题本导航
+    const wb = document.createElement('button');
+    wb.className = 'nav-btn';
+    wb.textContent = '📕 错题本';
+    wb.dataset.target = 'wrongbookSection';
+    wb.addEventListener('click', () => {
+        document.getElementById('wrongbookSection').scrollIntoView({ behavior:'smooth', block:'start' });
+        updateActiveNav('wrongbookSection');
+    });
+    nav.appendChild(wb);
+}
+
+function renderChapters() {
+    const main = document.getElementById('mainContent');
+    main.innerHTML = '';
+    const chs = currentGrade === 8 ? grade8Chapters : grade9Chapters;
+    const gradeLabel = currentGrade === 8 ? '初二' : '初三';
+    const gradeCls = currentGrade === 8 ? 'g8' : 'g9';
+    const bgCls = currentGrade === 8 ? 'g8-bg' : 'g9-bg';
+
+    main.innerHTML = `
+        <div class="grade-head">
+            <h2 class="${gradeCls}">📘 初二物理</h2>
+            <p>声、光、透镜、物态变化、电学基础</p>
+        </div>
+    `;
+
+    chs.forEach(ch => {
+        const sec = document.createElement('section');
+        sec.className = 'chapter';
+        sec.id = ch.id;
+        let html = `
+            <div class="chapter-header">
+                <span class="chapter-num ${bgCls}">${ch.num}</span>
+                <h2 class="chapter-title">${ch.icon} ${ch.title}</h2>
+            </div>
+            <p class="chapter-desc">${ch.desc}</p>
+            <div class="card-grid">
+        `;
+        ch.cards.forEach(c => {
+            const tag = c.tag ? `<span class="tag">${c.tag}</span>` : '';
+            html += `<div class="card"><div class="card-icon">${c.icon}</div><h3>${c.title}</h3><p>${c.content}</p>${tag}</div>`;
+        });
+        html += '</div>';
+        sec.innerHTML = html;
+        main.appendChild(sec);
+    });
+
+    renderNav();
+
+    window.addEventListener('scroll', scrollSpy);
+    scrollSpy();
+}
+
+function scrollSpy() {
+    let current = (currentGrade === 8 ? grade8Chapters : grade9Chapters)[0].id;
+    const chs = currentGrade === 8 ? grade8Chapters : grade9Chapters;
+    chs.forEach(ch => {
+        const el = document.getElementById(ch.id);
+        if (el) { const r = el.getBoundingClientRect(); if (r.top <= 150) current = ch.id; }
+    });
+    const qs = document.getElementById('quizSection');
+    if (qs) { const r = qs.getBoundingClientRect(); if (r.top <= 150) current = 'quizSection'; }
+    const wb = document.getElementById('wrongbookSection');
+    if (wb) { const r = wb.getBoundingClientRect(); if (r.top <= 150) current = 'wrongbookSection'; }
+    updateActiveNav(current);
+    document.getElementById('scrollTopBtn').classList.toggle('show', window.scrollY > 400);
+}
+
+function updateActiveNav(id) {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.target === id));
+}
+
+function switchGrade(g) {
+    currentGrade = g;
+    document.getElementById('grade8Btn').classList.toggle('active', g === 8);
+    document.getElementById('grade9Btn').classList.toggle('active', g === 9);
+    document.getElementById('mainContent').innerHTML = '';
+    renderChapters();
+    if (currentQuizGrade === g) startQuiz();
+}
+
+// ══ 智能解析生成 ══
+function getExplain(q, ansIdx) {
+    const text = q.q + q.opts[ansIdx];
+    const ans = q.opts[ansIdx];
+    if (text.includes('真空不能传声')) return '声音的传播需要介质，真空没有介质，所以不能传声。';
+    if (text.includes('尘土飞扬')) return '尘土飞扬是固体小颗粒的机械运动，不是分子的无规则运动。';
+    if (text.includes('折射角')) {
+        if (text.includes('小于') || text.includes('空气斜射')) return '光从空气斜射入水中，折射光线靠近法线，折射角小于入射角。';
+        return '光从玻璃斜射入空气，折射光线远离法线，折射角大于入射角。';
+    }
+    if (text.includes('倒立缩小')) return 'u > 2f 时成倒立缩小实像，照相机原理。';
+    if (text.includes('冰雪消融')) return '冰雪消融是熔化现象，熔化需要吸热。霜、雾、露都是放热过程。';
+    if (text.includes('水中倒影') || text.includes('照镜子') || text.includes('潜望镜') || (text.includes('反射') && !text.includes('色散') && !text.includes('折射'))) return '光从物体表面反射进入人眼，属于光的反射现象。';
+    if (text.includes('盐水')) {
+        if (text.includes('最重')) return '体积相同，密度越大的物质质量越大。盐水密度最大。';
+        if (text.includes('漂浮')) return '漂浮时浮力等于重力，两物体重力相同，浮力相同。';
+    }
+    if (text.includes('绝缘体')) return '橡胶、塑料、玻璃、陶瓷等不容易导电，是绝缘体。';
+    if (text.includes('光源')) return '太阳、萤火虫等自身发光的物体叫光源，月亮靠反射太阳光不是光源。';
+    if (text.includes('平行光') && text.includes('平面镜')) return '平面镜反射平行光，反射光线仍然平行，属于镜面反射。';
+    if (text.includes('低声细语')) return '"低声细语"是指响度小，不是音调低。响度与振幅有关，音调与频率有关。';
+    if (text.includes('光的折射') || text.includes('水中筷子')) return '光从水中斜射入空气时折射角大于入射角，人眼逆着折射光线看，筷子好像在水面处弯折。';
+    if (text.includes('显微镜')) return '显微镜使用细准焦螺旋来微调焦距，使物像更清晰。';
+    if (text.includes('超声波')) return '超声波方向性好、穿透力强，适合用于探测。次声波频率低，人耳听不到。';
+    if (text.includes('小孔成像') && (text.includes('直线传播') || text.includes('属于'))) return '小孔成像是光沿直线传播的例子，成倒立实像。';
+    if (text.includes('液化')) return '空气中的水蒸气遇冷液化成小水珠。液化放热。';
+    if (text.includes('刻度尺')) return '用刻度尺测量时要估读到分度值的下一位，25.82cm中0.02cm是估读值。';
+    if (text.includes('彩虹') || text.includes('色散')) return '彩虹是太阳光通过空气中的小水滴发生色散形成的。';
+    if (text.includes('晶体熔化')) return '晶体熔化时吸收热量用于破坏分子排列，温度保持不变。';
+    if (text.includes('等大') && text.includes('凸透镜') && text.includes('焦距')) return '当u=2f时成倒立等大实像，此时v=2f，可用于测量焦距。';
+    if (text.includes('熔化成水')) return '冰熔化成水质量不变，密度变大，根据V=m/ρ可知体积变小。';
+    if (text.includes('串联')) return '串联电路中电流处处相等，各用电器相互影响，开关控制所有用电器。';
+    if (text.includes('导体') && text.includes('铜')) return '铜是金属，容易导电，是导体。橡胶、塑料、陶瓷是绝缘体。';
+    if (text.includes('体温计')) return '体温计有缩口，读数后液柱不能自动回落，所以用前要甩几下。';
+    if (text.includes('毛皮摩擦橡胶棒')) return '毛皮摩擦橡胶棒时，橡胶棒得到电子带负电。丝绸摩擦玻璃棒时，玻璃棒失去电子带正电。';
+    if (text.includes('池水') || text.includes('变浅')) return '光从水中射向空气时发生折射，人眼以为光是沿直线传播的，所以看到池底变浅了。';
+    if (text.includes('滑动变阻器')) return '滑动变阻器通过改变接入电路中电阻丝的长度来改变电阻。一上一下接法。';
+    if (text.includes('平面镜成像')) return '平面镜成等大正立的虚像，像与物到镜面距离相等，连线与镜面垂直。';
+    if (text.includes('25℃')) return '让人舒适的房间温度约25℃，冰水混合物0℃，正常体温约37℃，沸水100℃。';
+    if (text.includes('灯坏了')) return '串联电路中一灯断路，整个电路断开，另一灯也不亮。';
+    if (text.includes('蒸发') && !text.includes('沸腾')) return '蒸发在任何温度下只在液体表面缓慢进行，蒸发吸热有致冷作用。';
+    if (text.includes('三原色') || text.includes('色光')) return '光的三原色是红、绿、蓝，按不同比例混合可形成各种色光。';
+    if (text.includes('二倍焦距以外') || text.includes('u > 2f')) return '凸透镜成像中，u > 2f 时成倒立缩小实像。';
+    if (text.includes('蒸发加快')) return '增大液体表面积、提高温度、加快表面空气流速都能加快蒸发。展开衣服增大了表面积。';
+    if (text.includes('熔化') && text.includes('温度')) return '晶体熔化过程中吸收热量但温度保持不变。';
+    if (text.includes('玻璃棒') && text.includes('带电')) return '摩擦起电使玻璃棒带了电，带电体能吸引轻小物体。';
+    if (text.includes('电压的单位')) return '电压的单位是伏特（V），电流是安培（A），电阻是欧姆（Ω），电功率是瓦特（W）。';
+    // 初二补充
+    if (text.includes('真空') && text.includes('传声')) return '真空不能传声，声音传播需要介质。';
+    if (text.includes('禁止鸣笛')) return '在声源处防止噪声产生。戴耳塞在人耳处，隔音墙在传播过程中。';
+    if (text.includes('小孔成像') && text.includes('倒立')) return '小孔成像是光沿直线传播形成的倒立实像，像的大小与物距和像距有关。';
+    if (text.includes('黑板反光')) return '黑板表面光滑处发生镜面反射，光线集中射向某个方向，造成"反光"。';
+    if (text.includes('走近平面镜')) return '平面镜成像大小与物体大小相等，与距离无关。人走近镜面，像的大小不变。';
+    if (text.includes('红外线')) return '红外线具有显著的热效应，常用于遥控、夜视、热成像。';
+    if (text.includes('紫外线')) return '紫外线能使荧光物质发光，可用于验钞。过量紫外线会伤害皮肤。';
+    if (text.includes('红光照') && text.includes('白纸')) return '白纸能反射所有色光，红光照射时反射红光，所以看起来是红色。';
+    if (text.includes('岸上的树') || text.includes('变高')) return '光从空气斜射入水中，折射角小于入射角，人眼逆着光线看，感觉树变高了。';
+    if (text.includes('凹透镜')) return '近视眼用凹透镜矫正，凹透镜对光有发散作用。远视眼用凸透镜。';
+    if (text.includes('放大镜')) return '放大镜成像时u < f，成正立放大的虚像。';
+    if (text.includes('照相机')) return '照相机成像时u > 2f，成倒立缩小的实像。拍近景时增大像距，镜头前伸。';
+    if (text.includes('会聚')) return '凸透镜对光有会聚作用，凹透镜对光有发散作用。';
+    if (text.includes('小于10cm')) return '放大镜成像需要物体在焦距以内，即u < f。f=10cm时，物体应在10cm以内。';
+    if (text.includes('等大的像') && text.includes('焦距')) return '当u=v=2f时，凸透镜成倒立等大的实像。';
+    if (text.includes('倒放')) return '投影仪成倒立放大的实像，所以投影片要倒放才能在屏幕上得到正立的像。';
+    if (text.includes('晶状体')) return '人眼的晶状体相当于凸透镜，能将光线会聚在视网膜上。';
+    if (text.includes('霜')) return '霜是空气中的水蒸气遇冷凝华形成的，凝华放热。';
+    if (text.includes('白气')) return '"白气"是水蒸气液化形成的小水珠，不是水蒸气（水蒸气是无色透明的）。';
+    if (text.includes('沸点') && text.includes('100')) return '标准大气压下水的沸点是100℃。沸点随气压增大而升高。';
+    if (text.includes('非晶体')) return '玻璃、蜡、沥青等没有固定熔点，熔化时温度持续上升。';
+    if (text.includes('高压锅')) return '高压锅通过增大内部气压来提高水的沸点，使食物更快煮熟。';
+    if (text.includes('干冰')) return '干冰升华吸热，使周围温度降低，水蒸气液化形成雨。';
+    if (text.includes('电流') && text.includes('条路径')) return '串联电路电流只有一条路径，并联电路有多条路径。';
+    if (text.includes('干路电流')) return '并联电路中干路电流等于各支路电流之和。';
+    if (text.includes('电子的转移')) return '摩擦起电的实质是电子从一个物体转移到另一个物体，电荷总量不变。';
+    if (text.includes('家庭电路') && text.includes('并联')) return '家庭电路中各用电器需要独立工作，互不影响，所以采用并联。';
+    if (text.includes('烧表') || (text.includes('不能直接接') && !text.includes('电压表'))) return '电流表内阻很小，直接接在电源两极相当于短路，会烧坏电流表。';
+    if (text.includes('电阻') && text.includes('无关') && text.includes('电压')) return '电阻是导体本身的性质，由材料、长度、横截面积和温度决定，与电压、电流无关。';
+    if (text.includes('总电压') && text.includes('和')) return '串联电路总电压等于各用电器两端电压之和。并联电路各支路电压相等。';
+    if (text.includes('220')) return '我国家庭电路电压为220V。';
+    if (text.includes('1.5V') && !text.includes('高于')) return '一节新干电池的电压为1.5V。';
+    if (text.includes('不高于36V') || text.includes('36V')) return '对人体安全电压为不高于36V。高于36V的电压可能对人体造成伤害。';
+    if (text.includes('一上一下')) return '滑动变阻器应遵循"一上一下"的接法，同时接上面或下面两个接线柱无法改变电阻。';
+    if (text.includes('拉长')) return '导线拉长后长度增加、横截面积减小，根据电阻定律，电阻变大。';
+    if (text.includes('电压表') && text.includes('并联')) return '电压表内阻很大，应与被测电路并联。电流表内阻很小，应与被测电路串联。';
+    if (text.includes('自由电荷') || text.includes('不易导电')) return '绝缘体内部几乎没有自由电荷，所以不易导电。';
+    // 初三
+    if (text.includes('欧姆定律') || text.includes('I=U/R')) return '欧姆定律：I=U/R，导体中的电流与电压成正比，与电阻成反比。';
+    if (text.includes('5Ω') && text.includes('并联')) return '两个相同电阻并联，总电阻为原电阻的一半。R并=R/n。';
+    if (text.includes('20Ω') && text.includes('串联')) return '两个相同电阻串联，总电阻为原电阻的两倍。R串=nR。';
+    if (text.includes('为0') && text.includes('电阻') && !text.includes('总')) return '电阻是导体本身的属性，与两端有无电压无关。';
+    if (text.includes('2Ω') && text.includes('3Ω') && text.includes('6Ω')) return '并联总电阻R=R₁R₂/(R₁+R₂)=3×6/(3+6)=2Ω。';
+    if (text.includes('R=U/I')) return '伏安法测电阻的原理是R=U/I，通过测量电压和电流计算电阻。';
+    if (text.includes('W') && text.includes('电功率')) return '电功率的单位是瓦特（W），表示电流做功的快慢。';
+    if (text.includes('电能表')) return '电能表用于测量用电器消耗的电能，单位是千瓦时（kW·h）。';
+    if (text.includes('1度电') || text.includes('3.6')) return '1度电=1kW·h=3.6×10⁶J。';
+    if (text.includes('额定功率')) return '额定功率是用电器在额定电压下工作时的功率，实际功率不一定等于额定功率。';
+    if (text.includes('更亮') && text.includes('100W')) return '额定功率越大，正常工作时越亮。40W的灯泡比100W暗。';
+    if (text.includes('保险丝')) return '保险丝在电流过大时熔断，切断电路保护用电器。不能用铁丝或铜丝代替。';
+    if (text.includes('左零右火')) return '三孔插座接线：左零线、右火线、上接地线。地线防止漏电触电。';
+    if (text.includes('电热器') || text.includes('电流热效应')) return '电流通过导体时电能转化为内能的现象叫电流的热效应。电饭煲、电烙铁等利用此原理。';
+    if (text.includes('电动机')) return '电动机利用通电导体在磁场中受力的原理工作，将电能转化为机械能。';
+    if (text.includes('发电机')) return '发电机利用电磁感应原理工作，将机械能转化为电能。';
+    if (text.includes('奥斯特')) return '奥斯特实验证明通电导线周围存在磁场，即电流的磁效应。';
+    if (text.includes('磁极')) return '磁体上磁性最强的部分叫磁极，每个磁体有两个磁极：N极和S极。';
+    if (text.includes('N到S') || text.includes('N极到S极')) return '磁感线从磁体N极出发，回到S极，是闭合曲线。';
+    if (text.includes('地磁') && text.includes('北极')) return '地磁场的北极在地理南极附近，指南针的N极指向地理北极。';
+    if (text.includes('电磁铁') && !text.includes('继电器')) return '电磁铁磁性强弱与电流大小、线圈匝数、有无铁芯有关。';
+    if (text.includes('换向器')) return '直流电动机的换向器每转半圈改变一次电流方向，使线圈持续转动。';
+    if (text.includes('法拉第')) return '法拉第发现了电磁感应现象，为发电机的发明奠定基础。';
+    if (text.includes('50Hz')) return '我国交流电频率为50Hz，每秒方向改变100次（正负各50次）。';
+    if (text.includes('右手螺旋')) return '安培定则（右手螺旋定则）：右手握住螺线管，四指指电流方向，拇指指N极。';
+    if (text.includes('改变运动状态') || (text.includes('力') && !text.includes('杠杆') && !text.includes('浮') && !text.includes('摩擦') && !text.includes('压') && !text.includes('惯'))) return '力是改变物体运动状态的原因，不是维持运动的原因。物体不受力时保持匀速直线运动或静止。';
+    if (text.includes('匀速运动') && text.includes('摩擦力') && !text.includes('增大') && !text.includes('减小')) return '物体做匀速直线运动时受平衡力，拉力等于摩擦力。';
+    if (text.includes('助跑') || text.includes('利用惯性')) return '助跑使运动员起跳前有较大速度，利用惯性保持向前运动，跳得更远。';
+    if (text.includes('鞋底刻花纹')) return '鞋底刻花纹是通过增大接触面粗糙程度来增大摩擦。';
+    if (text.includes('方向相同')) return '二力平衡的条件：同体、等大、反向、共线。方向相同不是平衡力。';
+    if (text.includes('合力') && text.includes('0')) return '物体处于静止或匀速直线运动状态时，受到的合力为0。';
+    if (text.includes('3.6')) return '1m/s=3.6km/h，换算关系。';
+    if (text.includes('千克')) return '千克是质量的单位，牛顿是力的单位。1N=1kg·m/s²。';
+    if (text.includes('支持力') && text.includes('重力')) return '书本静止在桌面上，重力和支持力是一对平衡力。';
+    if (text.includes('压力') && text.includes('滑动摩擦力')) return '滑动摩擦力大小与压力大小和接触面粗糙程度有关，与接触面积和速度无关。';
+    if (text.includes('冰面撒煤渣')) return '冰面撒煤渣通过增大接触面粗糙程度来增大摩擦。';
+    if (text.includes('不同物体') && (text.includes('反作用') || text.includes('相互作用'))) return '作用力与反作用力大小相等方向相反，作用在不同物体上。平衡力作用在同一物体上。';
+    if (text.includes('上坡') && text.includes('动能不变') && text.includes('势能增大')) return '匀速上坡速度不变动能不变，高度增加重力势能增大。';
+    if (text.includes('压强') && text.includes('减小') && text.includes('书包带')) return '书包带做宽是通过增大受力面积来减小压强。';
+    if (text.includes('托里拆利') && !text.includes('马德堡')) return '托里拆利实验首次测出了大气压的数值，约76cm水银柱。';
+    if (text.includes('减小') && text.includes('大气压') && text.includes('高度')) return '大气压随高度增加而减小，高原上气压低沸点也低。';
+    if (text.includes('机翼') || text.includes('升力')) return '机翼上表面空气流速大压强小，下表面流速小压强大，产生向上的升力。';
+    if (text.includes('安全线') || text.includes('火车站')) return '列车周围空气流速大压强小，人靠近会被外侧大气压推向列车，所以必须站在安全线外。';
+    if (text.includes('连通器')) return '连通器内同种液体静止时液面相平。茶壶、船闸、水位计应用此原理。';
+    if (text.includes('倒过来') && text.includes('压强变大')) return '瓶子倒过来后，瓶盖处深度变大，根据p=ρgh，液体压强变大。';
+    if (text.includes('沸点越高') || (text.includes('气压增大') && text.includes('沸点'))) return '气压越大沸点越高。高压锅利用此原理快速煮熟食物。';
+    if (text.includes('阿基米德')) return 'F浮=ρ液gV排，浮力只与液体密度和排开液体体积有关。';
+    if (text.includes('河里') && text.includes('海里')) return '轮船从淡水进入海水，浮力不变（漂浮F浮=G），但海水密度大，排开水的体积减小，所以上浮一些。';
+    if (text.includes('潜水艇')) return '潜水艇通过改变水舱中水的多少来改变自身重力，从而实现浮沉。';
+    if (text.includes('体积相同') && text.includes('铁块') && text.includes('木块')) return '浸没时V排=V物，两物体体积相同，V排相同，ρ液相同，浮力相等。';
+    if (text.includes('压力差')) return '浮力产生的原因是液体对物体上下表面产生的压力差。';
+    if (text.includes('铝块') && text.includes('铁块') && text.includes('质量相同')) return '质量相同，密度大的体积小。铁密度大V排小，浮力小。铝密度小V排大，浮力大。';
+    if (text.includes('10000t') || text.includes('排水量')) return 'F浮=G排=m排g，注意单位换算。1t=1000kg。';
+    if (text.includes('省力杠杆') || text.includes('扳手')) return '动力臂大于阻力臂的杠杆是省力杠杆，如扳手、撬棍。';
+    if (text.includes('费力杠杆') || text.includes('镊子')) return '动力臂小于阻力臂的杠杆是费力杠杆，如镊子、钓鱼竿。';
+    if (text.includes('机械能') && (text.includes('守恒') || text.includes('不变'))) return '只有重力或弹力做功时，机械能守恒。实际中因摩擦机械能会减少。';
+    if (text.includes('机械效率') && text.includes('动滑轮')) return '减小动滑轮重可以减小额外功，提高机械效率。增加物重也可以提高效率。';
+    if (text.includes('杠杆平衡')) return '杠杆平衡条件：F₁L₁=F₂L₂，即动力×动力臂=阻力×阻力臂。';
+    if (text.includes('定滑轮')) return '定滑轮不省力但可以改变力的方向，相当于等臂杠杆。';
+    if (text.includes('动滑轮') && text.includes('省一半')) return '动滑轮能省一半力，但费距离，不能改变力的方向。';
+    if (text.includes('功率') && text.includes('快慢')) return '功率表示做功的快慢，P=W/t。';
+    if (text.includes('重力势能') && text.includes('质量') && text.includes('高度')) return '重力势能与质量和高度有关，质量越大、高度越高，重力势能越大。';
+    if (text.includes('弹性势能')) return '弹性势能与弹性形变程度有关，形变越大弹性势能越大。';
+    if (text.includes('斜面') && text.includes('省力')) return '斜面越长越省力，但费距离。斜面高度一定时，斜面越长越省力。';
+    if (text.includes('做功') && (text.includes('内能') || text.includes('钻木'))) return '钻木取火是通过做功（克服摩擦）将机械能转化为内能，使温度升高。';
+    if (text.includes('可再生能源')) return '太阳能、风能、水能等可以在自然界中循环再生的能源是可再生能源。';
+    if (text.includes('做功冲程') && text.includes('内能→机械能')) return '热机中做功冲程将内能转化为机械能，压缩冲程将机械能转化为内能。';
+    if (text.includes('比热容') && text.includes('属性')) return '比热容是物质的特性之一，与质量、温度、吸放热多少无关。';
+    if (text.includes('分子间只有引力')) return '分子间同时存在引力和斥力，只是作用效果在不同距离表现不同。';
+    if (text.includes('扩散现象')) return '扩散现象说明分子在不停地做无规则运动，温度越高运动越剧烈。';
+    if (text.includes('高温传向低温')) return '热传递的方向是从高温物体传向低温物体，直到温度相同为止。';
+    if (text.includes('做功和热传递')) return '做功和热传递是改变内能的两种方式，对改变内能是等效的。';
+    if (text.includes('能量总量不变')) return '能量守恒定律：能量既不会凭空产生，也不会凭空消失，只能从一种形式转化为另一种形式。';
+    if (text.includes('不可再生能源')) return '煤、石油、天然气等化石能源需要漫长地质年代形成，短期内不可再生。';
+    if (text.includes('核聚变') && text.includes('氢弹')) return '氢弹利用核聚变原理释放巨大能量，目前不可控。核电站利用核裂变。';
+    return '本题考查对物理概念的理解。注意区分易混淆的知识点，结合公式和原理进行分析。';
+}
+
+// ══ 答题 + 错题本 ══
+const TOTAL = 15;
+let currentQuizGrade = 8;
+let quizQuestions = [];
+let qIndex = 0, qScore = 0, qAnswered = false;
+let wrongBook = []; // 错题存储 { q, opts, ans, selected, explain, grade }
+
+function getQuizBank() {
+    return currentQuizGrade === 8 ? qBankGrade8 : qBankGrade9;
+}
+
+function switchQuizGrade(g) {
+    currentQuizGrade = g;
+    document.getElementById('quizGrade8Btn').classList.toggle('active', g === 8);
+    document.getElementById('quizGrade9Btn').classList.toggle('active', g === 9);
+    startQuiz();
+}
+
+function startQuiz() {
+    const bank = getQuizBank();
+    quizQuestions = [...bank].sort(() => Math.random() - 0.5).slice(0, TOTAL);
+    qIndex = 0; qScore = 0; qAnswered = false;
+    document.getElementById('quizResult').classList.remove('show');
+    document.getElementById('quizResult').style.display = 'none';
+    renderQuestion();
+}
+
+function renderQuestion() {
+    const q = quizQuestions[qIndex];
+    document.getElementById('qNum').textContent = `第 ${qIndex+1} / ${TOTAL} 题`;
+    document.getElementById('qScore').textContent = `✅ ${qScore} 分`;
+    const track = document.getElementById('qTrack');
+    track.innerHTML = '';
+    for (let i = 0; i < TOTAL; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'q-dot';
+        if (i < qIndex) dot.classList.add('done');
+        else if (i === qIndex) dot.classList.add('active-dot');
+        track.appendChild(dot);
+    }
+    document.getElementById('qText').textContent = q.q;
+    const container = document.getElementById('qOptions');
+    container.innerHTML = '';
+    q.opts.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'q-opt';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => selectAnswer(i));
+        container.appendChild(btn);
+    });
+    document.getElementById('qFeedback').classList.remove('show');
+    document.getElementById('qNextBtn').classList.remove('show');
+    qAnswered = false;
+}
+
+function selectAnswer(idx) {
+    if (qAnswered) return;
+    qAnswered = true;
+    const q = quizQuestions[qIndex];
+    const opts = document.querySelectorAll('.q-opt');
+    opts.forEach(b => b.disabled = true);
+    const feedback = document.getElementById('qFeedback');
+    const explain = q.explain || getExplain(q, q.ans);
+    if (idx === q.ans) {
+        opts[idx].classList.add('correct');
+        qScore++;
+        feedback.className = 'q-feedback show ok';
+        feedback.textContent = '✅ 正确！' + (explain ? ' ' + explain : '');
+    } else {
+        opts[idx].classList.add('wrong');
+        opts[q.ans].classList.add('reveal');
+        feedback.className = 'q-feedback show fail';
+        feedback.textContent = '❌ 正确答案：' + q.opts[q.ans] + (explain ? '（' + explain + '）' : '');
+        // 加入错题本
+        const bank = getQuizBank();
+        const orig = bank.find(item => item.q === q.q);
+        if (orig && !wrongBook.some(item => item.q === q.q)) {
+            wrongBook.push({ q: q.q, opts: [...q.opts], ans: q.ans, selected: idx, explain: explain, grade: currentQuizGrade });
+        }
+        renderWrongbook();
+    }
+    document.getElementById('qScore').textContent = `✅ ${qScore} 分`;
+    if (qIndex < TOTAL - 1) {
+        document.getElementById('qNextBtn').textContent = '下一题 →';
+        document.getElementById('qNextBtn').classList.add('show');
+    } else {
+        document.getElementById('qNextBtn').textContent = '查看成绩 🎯';
+        document.getElementById('qNextBtn').classList.add('show');
+    }
+}
+
+document.getElementById('qNextBtn').addEventListener('click', () => {
+    qIndex++;
+    if (qIndex < TOTAL) renderQuestion();
+    else showResult();
+});
+
+function showResult() {
+    document.getElementById('qNum').textContent = '';
+    document.getElementById('qScore').textContent = '';
+    document.getElementById('qTrack').innerHTML = '';
+    document.getElementById('qText').textContent = '';
+    document.getElementById('qOptions').innerHTML = '';
+    document.getElementById('qFeedback').classList.remove('show');
+    document.getElementById('qNextBtn').classList.remove('show');
+    const result = document.getElementById('quizResult');
+    result.style.display = 'block';
+    result.className = 'quiz-result show';
+    const pct = Math.round(qScore / TOTAL * 100);
+    let comment = '';
+    if (pct >= 90) comment = '🏆 学霸！掌握得非常好！';
+    else if (pct >= 70) comment = '👏 不错！大部分已掌握。';
+    else if (pct >= 50) comment = '📖 还需努力，建议复习。';
+    else comment = '💪 多看几遍再来挑战！';
+    result.innerHTML = `
+        <div class="big-score">${qScore}<span class="total"> / ${TOTAL}</span></div>
+        <div class="score-label">正确率 ${pct}%</div>
+        <div class="score-comment">${comment}</div>
+        <button class="btn-restart" onclick="startQuiz()">🔄 再来一次</button>
+    `;
+}
+
+// ══ 错题本渲染 ══
+function renderWrongbook() {
+    const container = document.getElementById('wrongbookContent');
+    if (wrongBook.length === 0) {
+        container.innerHTML = `<div class="wrongbook-empty"><div class="big-emoji">🎉</div>暂无错题，继续保持！</div>`;
+        return;
+    }
+    const gradeNames = { 8: '初二', 9: '初三' };
+    let html = '<div class="wrongbook-list">';
+    wrongBook.forEach((item, i) => {
+        html += `
+            <div class="wb-item">
+                <div class="wb-q">${i+1}. ${item.q}</div>
+                <div class="wb-ans">
+                    <span class="wrong-label">✘ 你的答案：</span>${item.opts[item.selected]}
+                    <span style="margin:0 10px;color:#ddd">|</span>
+                    <span class="right-label">✔ 正确答案：</span>${item.opts[item.ans]}
+                </div>
+                ${item.explain ? `<div class="wb-explain">💡 ${item.explain}</div>` : ''}
+            </div>
+        `;
+    });
+    html += '</div>';
+    html += `<button class="wb-clear-btn" onclick="clearWrongbook()">🗑️ 清空错题本</button>`;
+    container.innerHTML = html;
+}
+
+let wbClearing = false;
+function clearWrongbook() {
+    if (wrongBook.length === 0) return;
+    if (!wbClearing) {
+        wbClearing = true;
+        const btn = document.querySelector('.wb-clear-btn');
+        btn.textContent = '⚠️ 确认清空？';
+        btn.style.color = '#d63031';
+        btn.style.borderColor = '#d63031';
+        setTimeout(() => {
+            wbClearing = false;
+            btn.textContent = '🗑️ 清空错题本';
+            btn.style.color = '';
+            btn.style.borderColor = '';
+        }, 3000);
+        return;
+    }
+    wbClearing = false;
+    wrongBook = [];
+    renderWrongbook();
+}
+
+// ══ 智能体 ══
+let aiOpen = false;
+let aiFullscreen = false;
+function toggleAI(force, fullscreen) {
+    const panel = document.getElementById('aiPanel');
+    const btn = document.getElementById('aiBtn');
+    if (fullscreen) {
+        aiOpen = !aiOpen;
+        panel.classList.toggle('show', aiOpen);
+        panel.classList.remove('fullscreen');
+        btn.classList.toggle('close', aiOpen);
+        btn.textContent = aiOpen ? '✕' : '🤖';
+    } else {
+        if (aiOpen) {
+            aiOpen = false;
+            panel.classList.remove('show', 'fullscreen');
+            btn.classList.remove('close');
+            btn.textContent = '🤖';
+        } else {
+            aiOpen = true;
+            panel.classList.add('show');
+            panel.classList.remove('fullscreen');
+            btn.classList.add('close');
+            btn.textContent = '✕';
+        }
+    }
+    if (!aiOpen) aiWaiting = false;
+    initAI();
+}
+
+function openAI(full) {
+    aiFullscreen = full;
+    const panel = document.getElementById('aiPanel');
+    const btn = document.getElementById('aiBtn');
+    aiOpen = true;
+    aiWaiting = false;
+    panel.classList.add('show');
+    btn.classList.add('close');
+    btn.textContent = '✕';
+    if (full) {
+        panel.classList.add('fullscreen');
+    } else {
+        panel.classList.remove('fullscreen');
+    }
+    // 清除任何残留的临时消息
+    const oldReply = document.getElementById('aiReplyMsg');
+    if (oldReply) oldReply.remove();
+    const oldTyping = document.getElementById('typingIndicator');
+    if (oldTyping) oldTyping.remove();
+    initAI();
+    document.getElementById('aiInput').focus();
+}
+
+function initAI() {
+    const body = document.getElementById('aiBody');
+    // 从 localStorage 恢复历史
+    const saved = localStorage.getItem('aiHistory');
+    if (saved) {
+        try {
+            const msgs = JSON.parse(saved);
+            body.innerHTML = '';
+            msgs.forEach(m => {
+                addAIMsg(m.role, m.text, true);
+            });
+            return;
+        } catch(e) {}
+    }
+    // 无历史，显示欢迎语
+    if (body.children.length === 0) {
+        addAIMsg('bot', '你好！我是物理助教🤖，可以帮你解答初中物理问题。\n\n你可以问我：\n• 某个知识点（如"什么是惯性？"）\n• 某个公式（如"欧姆定律公式"）\n• 某道题的解法（如"串联电路怎么算"）');
+    }
+}
+
+function saveAIHistory() {
+    const body = document.getElementById('aiBody');
+    const msgs = [];
+    body.querySelectorAll('.ai-msg.bot, .ai-msg.user').forEach(el => {
+        const role = el.classList.contains('bot') ? 'bot' : 'user';
+        const bubble = el.querySelector('.bubble');
+        if (bubble) msgs.push({ role, text: bubble.textContent || bubble.innerText });
+    });
+    localStorage.setItem('aiHistory', JSON.stringify(msgs));
+}
+
+function addAIMsg(role, text, skipSave) {
+    const body = document.getElementById('aiBody');
+    const clean = text.replace(/\*+/g, '');
+    const div = document.createElement('div');
+    div.className = 'ai-msg ' + role;
+    const avatar = role === 'bot' ? '🤖' : '👤';
+    div.innerHTML = (role === 'bot'
+        ? `<div class="avatar">${avatar}</div><div class="bubble">${clean.replace(/\n/g, '<br>')}</div>`
+        : `<div class="bubble">${clean.replace(/\n/g, '<br>')}</div><div class="avatar">${avatar}</div>`);
+    body.appendChild(div);
+    body.scrollTop = body.scrollHeight;
+    if (!skipSave) saveAIHistory();
+}
+
+let clearingHist = false;
+function clearAIHistory() {
+    if (!clearingHist) {
+        clearingHist = true;
+        const btns = document.querySelectorAll('.ai-head .ai-close');
+        const orig = btns[0].textContent;
+        btns[0].textContent = '⚠️确认?';
+        btns[0].style.color = '#ff6b6b';
+        setTimeout(() => {
+            clearingHist = false;
+            btns[0].textContent = '🗑️';
+            btns[0].style.color = '';
+        }, 3000);
+        return;
+    }
+    clearingHist = false;
+    localStorage.removeItem('aiHistory');
+    document.getElementById('aiBody').innerHTML = '';
+    initAI();
+    // 恢复按钮
+    const btns = document.querySelectorAll('.ai-head .ai-close');
+    btns[0].textContent = '🗑️';
+    btns[0].style.color = '';
+}
+
+// ══ 腾讯元启 API ══
+const AI_API = 'https://yuanqi.tencent.com/openapi/v1/agent/chat/completions';
+const AI_TOKEN = 'xU0gYRBUOFJmK7SQwz4M1iWpZSSys4Iz';
+const AI_ASSISTANT = '2079379713686174784';
+let aiUserId = 'user_' + Date.now();
+let aiWaiting = false;
+
+function sendAI() {
+    if (aiWaiting) return;
+    const input = document.getElementById('aiInput');
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    aiWaiting = true;
+    addAIMsg('user', text);
+
+    const body = document.getElementById('aiBody');
+
+    // 清除上次残留的回复气泡和打字指示器
+    const oldReply = document.getElementById('aiReplyMsg');
+    if (oldReply) oldReply.remove();
+    const oldTyping = document.getElementById('typingIndicator');
+    if (oldTyping) oldTyping.remove();
+
+    // 打字指示器
+    const typingDiv = document.createElement('div');
+    typingDiv.className = 'ai-msg bot';
+    typingDiv.id = 'typingIndicator';
+    typingDiv.innerHTML = `<div class="avatar">🤖</div><div class="bubble typing-dots"><span></span><span></span><span></span></div>`;
+    body.appendChild(typingDiv);
+    body.scrollTop = body.scrollHeight;
+
+    // 创建回复气泡（先隐藏，收到数据再显示）
+    const replyDiv = document.createElement('div');
+    replyDiv.className = 'ai-msg bot';
+    replyDiv.id = 'aiReplyMsg';
+    replyDiv.style.display = 'none';
+    replyDiv.innerHTML = `<div class="avatar">🤖</div><div class="bubble"></div>`;
+    body.appendChild(replyDiv);
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 30000);
+
+    fetch(AI_API, {
+        signal: controller.signal,
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + AI_TOKEN
+        },
+        body: JSON.stringify({
+            assistant_id: AI_ASSISTANT,
+            user_id: aiUserId,
+            stream: true,
+            messages: [
+                {
+                    role: 'user',
+                    content: [{ type: 'text', text: text }]
+                }
+            ]
+        })
+    }).then(async response => {
+        clearTimeout(timeoutId);
+        if (!response.ok) throw new Error('API error: ' + response.status);
+        // 移除打字指示器
+        const indicator = document.getElementById('typingIndicator');
+        if (indicator) indicator.remove();
+
+        const replyMsg = document.getElementById('aiReplyMsg');
+        if (!replyMsg) return;
+        replyMsg.style.display = 'flex';
+        const bubble = replyMsg.querySelector('.bubble');
+        let fullText = '';
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+
+        while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split('\n');
+            buffer = lines.pop() || '';
+
+            for (const line of lines) {
+                const trimmed = line.trim();
+                if (trimmed.startsWith('data:')) {
+                    const jsonStr = trimmed.slice(5).trim();
+                    if (jsonStr === '[DONE]') continue;
+                    try {
+                        const data = JSON.parse(jsonStr);
+                        const delta = data.choices?.[0]?.delta?.content;
+                        if (delta) {
+                            fullText += delta;
+                            bubble.innerHTML = fullText.replace(/\n/g, '<br>').replace(/\*+/g, '');
+                            body.scrollTop = body.scrollHeight;
+                        }
+                    } catch (e) {}
+                }
+            }
+        }
+        if (!fullText) throw new Error('Empty response');
+        saveAIHistory();
+        aiWaiting = false;
+    }).catch(err => {
+        clearTimeout(timeoutId);
+        aiWaiting = false;
+        // 移除打字指示器
+        const indicator = document.getElementById('typingIndicator');
+        if (indicator) indicator.remove();
+        const replyMsg = document.getElementById('aiReplyMsg');
+        if (replyMsg) {
+            replyMsg.style.display = 'flex';
+            if (err.name === 'AbortError') {
+                replyMsg.querySelector('.bubble').textContent = '⏱️ 请求超时，请稍后重试。';
+            } else {
+                replyMsg.querySelector('.bubble').textContent = '😅 请求失败，请稍后重试。' + (err.message ? ' (' + err.message + ')' : '');
+            }
+        }
+    });
+}
+
+document.getElementById('aiInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') sendAI();
+});
+
+function aiReply(text) {
+    const t = text;
+    // 搜索知识点中的匹配内容
+    const allChs = grade8Chapters.concat(grade9Chapters);
+    let matches = [];
+    allChs.forEach(ch => {
+        ch.cards.forEach(card => {
+            if (card.title.includes(t) || t.includes(card.title.replace(/[①②③④⑤⑥]/g,'').trim())) {
+                matches.push(`📖 **${ch.title}** — ${card.title}\n${card.content.replace(/<[^>]*>/g,'')}`);
+            }
+        });
+    });
+    if (matches.length > 0) return matches.slice(0,2).join('\n\n') + '\n\n💡 以上内容来自知识点卡片，如需更多帮助请继续提问。';
+
+    if (t.includes('惯性')) return '惯性是物体保持原来运动状态不变的性质，是物体的固有属性，只与质量有关。' + '解释惯性现象三步：①原来什么状态；②哪部分受力改变；③哪部分因惯性保持原状态。';
+    if (t.includes('浮力')) return '浮力是浸在液体中的物体受到液体向上托的力。\n公式：F浮=ρ液gV排\n判断浮沉：比较F浮与G，或比较ρ液与ρ物。';
+    if (t.includes('欧姆定律')) return '欧姆定律：I = U / R\n导体中的电流与电压成正比，与电阻成反比。\n变形：U=IR，R=U/I（注意R是导体属性，与U、I无关）';
+    if (t.includes('电功率') || t.includes('功率')) return '电功率：P = UI = W/t\n纯电阻电路：P = I²R = U²/R\n额定功率 vs 实际功率：U实≠U额时P实≠P额。';
+    if (t.includes('凸透镜') || t.includes('成像')) return '凸透镜成像规律：\nu>2f → 倒立缩小实像（照相机）\nf<u<2f → 倒立放大实像（投影仪）\nu<f → 正立放大虚像（放大镜）\n口诀：一倍焦距分虚实，二倍焦距分大小。';
+    if (t.includes('串联')) return '串联电路特点：\n• 电流处处相等\n• 总电压=各用电器电压之和\n• 总电阻=各电阻之和\n• 分压规律：U₁/U₂=R₁/R₂';
+    if (t.includes('并联')) return '并联电路特点：\n• 各支路电压相等\n• 干路电流=各支路电流之和\n• 总电阻比任何一个分电阻小\n• 分流规律：I₁/I₂=R₂/R₁';
+    if (t.includes('摩擦力') || t.includes('摩擦')) return '摩擦力方向与相对运动方向相反。\n影响因素：压力大小、接触面粗糙程度（与面积、速度无关）。\n增大：增大压力/粗糙度。减小：润滑/滚动/气垫。';
+    if (t.includes('压强') && !t.includes('液体') && !t.includes('大气')) return '压强 p = F/S\n单位：帕斯卡（Pa）\n增大压强：增大压力或减小面积\n减小压强：减小压力或增大面积';
+    if (t.includes('液体压强') || (t.includes('压强') && t.includes('液体'))) return '液体压强 p = ρgh\n特点：各方向都有压强，同深度各方向相等。\n深度越大压强越大，与液体密度有关。';
+    if (t.includes('大气压')) return '大气压：1 atm = 1.013×10⁵ Pa\n马德堡半球实验证明存在，托里拆利实验测出数值。\n高度越高气压越小，气压越大沸点越高。';
+    if (t.includes('比热容')) return '比热容 c = Q/mΔt\n水的比热容最大：4.2×10³ J/(kg·℃)\n水的吸热能力强，常用作冷却剂。';
+    if (t.includes('机械效率')) return '机械效率 η = W有/W总 × 100%\nη < 100%（额外功不可避免）\n提高方法：减小动滑轮重、减小摩擦、增大物重。';
+    if (t.includes('杠杆')) return '杠杆平衡条件：F₁L₁ = F₂L₂\n省力杠杆：L₁>L₂（撬棍）\n费力杠杆：L₁<L₂（镊子）\n等臂杠杆：L₁=L₂（天平）';
+    if (t.includes('滑轮')) return '定滑轮：不省力，改变方向\n动滑轮：省一半力\n滑轮组：F=G/n，绳子段数n由绕法决定，奇动偶定。';
+    if (t.includes('声音') || t.includes('声现象') || t.includes('声速')) return '声音由振动产生，需介质传播，真空不能传声。\n声速：固>液>气，15℃空气中340m/s。\n三要素：音调（频率）、响度（振幅）、音色（材料结构）。';
+    if (t.includes('光') || t.includes('反射')) return '光的反射定律：三线共面、两线分居、两角相等。\n平面镜成像：正立等大虚像，像物到镜等距。\n折射：空气→水折射角<入射角。';
+    if (t.includes('色散')) return '白光通过三棱镜分解为红橙黄绿蓝靛紫。\n光的三原色：红、绿、蓝。\n不透明物体颜色由反射的色光决定。';
+    if (t.includes('物态变化') || t.includes('熔化') || t.includes('汽化')) return '六种物态变化：\n吸热：熔化（固→液）、汽化（液→气）、升华（固→气）\n放热：凝固（液→固）、液化（气→液）、凝华（气→固）\n口诀：熔化汽化升华吸，凝固液化凝华放。';
+    if (t.includes('电流') && (t.includes('电路') || t.includes('串联') || t.includes('并联'))) return '电路四要素：电源、用电器、开关、导线。\n串联：一条路，互相影响。并联：多条路，互不影响。\n电流表串联，电压表并联。';
+    if (t.includes('电磁') || t.includes('磁')) return '奥斯特实验：电能生磁。\n安培定则：右手螺旋。\n电动机：电能→机械能（通电导体在磁场中受力）\n发电机：机械能→电能（电磁感应）';
+    if (t.includes('能量')) return '能量守恒定律：能量不会凭空产生或消失。\n机械能守恒：只有动能势能转化时总量不变。\n永动机不可能制成。';
+    if (t.includes('安全') || t.includes('触电')) return '安全电压：不高于36V\n三孔插座：左零右火上接地\n保险丝：铅锑合金，不可用铁丝铜丝代替\n触电：单线（火+地）或双线（火+零）';
+    if (t.includes('公式') || t.includes('所有公式')) {
+        return '📐 初中物理常用公式：\n• v=s/t（速度）\n• ρ=m/V（密度）\n• p=F/S=ρgh（压强）\n• F浮=ρ液gV排（浮力）\n• I=U/R（欧姆定律）\n• P=UI=W/t（电功率）\n• Q=I²Rt（焦耳定律）\n• W=Fs（功）\n• η=W有/W总（机械效率）\n• Q=cmΔt（比热容）';
+    }
+
+    return '🤔 这个问题有点复杂，建议查看对应章节的知识点卡片。你也可以换个问法，比如"什么是XX"或"XX公式是什么"。';
+}
+
+renderChapters();
+renderWrongbook();
+startQuiz();
+</script>
+</body>
+</html>

@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>大转盘抽奖</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(145deg, #0b0b1a 0%, #1a1040 30%, #2d1b69 60%, #0f3460 100%);
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ---------- 动态星空背景 ---------- */
+        .stars {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .star {
+            position: absolute;
+            border-radius: 50%;
+            background: #fff;
+            animation: twinkle var(--duration) ease-in-out infinite alternate;
+        }
+        @keyframes twinkle {
+            0%   { opacity: 0.2; transform: scale(0.8); }
+            50%  { opacity: 1;   transform: scale(1.2); }
+            100% { opacity: 0.3; transform: scale(0.9); }
+        }
+
+        /* 流星 */
+        .shooting-star {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 6px 2px rgba(255,255,255,0.6);
+            animation: shoot linear infinite;
+            opacity: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .shooting-star::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: 100%;
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(to left, rgba(255,255,255,0.6), transparent);
+            transform: translateY(-50%);
+        }
+        @keyframes shoot {
+            0%   { transform: translate(0, 0); opacity: 0; }
+            2%   { opacity: 1; }
+            10%  { opacity: 1; }
+            15%  { opacity: 0; }
+            100% { transform: translate(-600px, 400px); opacity: 0; }
+        }
+
+        /* ---------- 底部光晕 ---------- */
+        .glow-bg {
+            position: fixed;
+            bottom: -30%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 500px;
+            background: radial-gradient(ellipse, rgba(108,130,251,0.25) 0%, rgba(252,92,125,0.15) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ---------- 标题装饰 ---------- */
+        .title-wrap {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+        .title-wrap::before,
+        .title-wrap::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ffd700);
+            border-radius: 2px;
+        }
+        .title-wrap::before { right: calc(100% + 20px); transform: translateY(-50%); }
+        .title-wrap::after  { left: calc(100% + 20px);  transform: translateY(-50%); background: linear-gradient(90deg, #ffd700, transparent); }
+        h1 {
+            color: #fff;
+            font-size: 2.4rem;
+            text-shadow: 0 0 30px rgba(255,215,0,0.25), 0 0 60px rgba(255,215,0,0.1);
+            letter-spacing: 6px;
+            background: linear-gradient(135deg, #ffd700, #ffaa00, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .wheel-wrapper {
+            position: relative;
+            display: inline-block;
+            padding: 14px;
+            background: linear-gradient(135deg, #f0c27a, #fc5c7d, #c471ed, #12c2e9);
+            background-size: 400% 400%;
+            animation: borderSpin 6s ease infinite;
+            border-radius: 50%;
+            box-shadow:
+                0 0 80px rgba(252,92,125,0.25),
+                0 0 160px rgba(108,130,251,0.15),
+                inset 0 0 30px rgba(255,255,255,0.1);
+        }
+        @keyframes borderSpin {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        canvas {
+            display: block;
+            width: 460px;
+            height: 460px;
+            border-radius: 50%;
+            background: #fff;
+            cursor: pointer;
+            transition: filter 0.1s;
+        }
+        canvas:active { filter: brightness(0.95); }
+        .pointer {
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-top: 40px solid #ffd700;
+            filter: drop-shadow(0 4px 12px rgba(255,215,0,0.5));
+            z-index: 10;
+        }
+        /* 指针小圆点装饰 */
+        .pointer::after {
+            content: '';
+            position: absolute;
+            top: -48px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 10px;
+            background: #ffd700;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #ffd700;
+        }
+        .center-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle at 35% 35%, #ffed4a, #f0a500);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #7a3b10;
+            font-size: 20px;
+            font-weight: 900;
+            z-index: 10;
+            box-shadow:
+                0 0 30px rgba(255,215,0,0.4),
+                inset 0 -3px 8px rgba(0,0,0,0.15),
+                inset 0 3px 8px rgba(255,255,200,0.3);
+            border: 4px solid #fff;
+            user-select: none;
+            letter-spacing: 2px;
+        }
+        .btn-spin {
+            margin-top: 35px;
+            padding: 14px 60px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(135deg, #fc5c7d, #6a82fb);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 30px rgba(108,130,251,0.3);
+            transition: transform 0.15s, box-shadow 0.15s;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-spin::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(135deg, #ffd700, #fc5c7d, #6a82fb, #ffd700);
+            background-size: 300% 300%;
+            border-radius: 52px;
+            z-index: -1;
+            animation: btnGlow 3s ease infinite;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .btn-spin:hover::before { opacity: 1; }
+        @keyframes btnGlow {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .btn-spin:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 40px rgba(108,130,251,0.4);
+        }
+        .btn-spin:active { transform: scale(0.96); }
+        .btn-spin:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: 0 6px 25px rgba(108,130,251,0.3) !important;
+        }
+        .btn-spin:disabled::before { opacity: 0; }
+
+        /* ---------- 转盘介绍 ---------- */
+        .intro {
+            max-width: 520px;
+            margin: -18px auto 28px;
+            padding: 14px 20px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            text-align: center;
+            backdrop-filter: blur(4px);
+        }
+        .intro p {
+            font-size: 0.88rem;
+            line-height: 1.7;
+            color: rgba(255,255,255,0.5);
+            letter-spacing: 0.5px;
+        }
+        .intro p .hl {
+            color: rgba(255,215,0,0.7);
+            font-weight: 600;
+        }
+        .intro p .hl2 {
+            color: rgba(108,130,251,0.7);
+            font-weight: 600;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 1.6rem;
+            color: #ffd700;
+            min-height: 2.2em;
+            text-shadow: 0 0 30px rgba(255,215,0,0.3);
+            font-weight: bold;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+        }
+        .result.pop {
+            animation: resultPop 0.5s ease;
+        }
+        @keyframes resultPop {
+            0%   { transform: scale(0.5); opacity: 0; }
+            60%  { transform: scale(1.15); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .btn-row {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+        .btn-manage {
+            padding: 12px 28px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #fff;
+            background: rgba(255,255,255,0.08);
+            border: 1.5px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 1px;
+            backdrop-filter: blur(4px);
+        }
+        .btn-manage:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.35);
+            transform: translateY(-2px);
+        }
+        .btn-manage:active { transform: scale(0.96); }
+
+        .footer-text {
+            margin-top: 15px;
+            color: rgba(255,255,255,0.2);
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+        }
+
+        /* ----- 管理弹窗 ----- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: fadeIn 0.25s ease;
+        }
+        .modal-overlay.show { display: flex; }
+        @keyframes fadeIn {
+            0%   { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        .modal-panel {
+            background: linear-gradient(160deg, #1e1e3a, #2a1f5e);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 520px;
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 80px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.08);
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp {
+            0%   { transform: translateY(30px); opacity: 0; }
+            100% { transform: translateY(0);    opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .modal-header h2 {
+            color: #fff;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+        }
+        .modal-close {
+            background: none;
+            border: none;
+            color: rgba(255,255,255,0.4);
+            font-size: 1.6rem;
+            cursor: pointer;
+            padding: 0 4px;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+        .modal-close:hover { color: #ff6b6b; }
+
+        .modal-body {
+            padding: 16px 24px;
+            overflow-y: auto;
+            flex: 1;
+        }
+        .modal-body::-webkit-scrollbar { width: 4px; }
+        .modal-body::-webkit-scrollbar-track { background: transparent; }
+        .modal-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+
+        .item-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            margin-bottom: 6px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            transition: background 0.15s;
+        }
+        .item-row:hover { background: rgba(255,255,255,0.09); }
+
+        .item-color-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .item-name {
+            flex: 1;
+            color: #e0e0e0;
+            font-size: 1rem;
+            font-weight: 500;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .item-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .item-btn {
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.15s;
+        }
+        .item-btn-edit {
+            background: rgba(108,130,251,0.25);
+            color: #a8b4ff;
+        }
+        .item-btn-edit:hover { background: rgba(108,130,251,0.4); }
+        .item-btn-del {
+            background: rgba(252,92,125,0.2);
+            color: #ff8a9b;
+        }
+        .item-btn-del:hover { background: rgba(252,92,125,0.4); }
+
+        /* 内联编辑 */
+        .inline-edit-input {
+            flex: 1;
+            padding: 4px 10px;
+            font-size: 0.95rem;
+            border: 1px solid rgba(108,130,251,0.5);
+            border-radius: 6px;
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            outline: none;
+            min-width: 0;
+        }
+        .inline-edit-input:focus { border-color: #6a82fb; }
+        .inline-btn {
+            padding: 4px 10px;
+            font-size: 0.78rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.12s;
+        }
+        .inline-btn-save {
+            background: rgba(0,206,201,0.25);
+            color: #81ecec;
+        }
+        .inline-btn-save:hover { background: rgba(0,206,201,0.4); }
+        .inline-btn-cancel {
+            background: rgba(255,255,255,0.08);
+            color: #b0b0b0;
+        }
+        .inline-btn-cancel:hover { background: rgba(255,255,255,0.15); }
+
+        /* 内联删除确认 */
+        .del-confirm-text {
+            color: #ff8a9b;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-right: 6px;
+        }
+        .item-btn-del-confirm {
+            background: rgba(252,92,125,0.35);
+            color: #fff;
+        }
+        .item-btn-del-confirm:hover { background: rgba(252,92,125,0.55); }
+
+        .modal-footer {
+            padding: 12px 24px 20px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+        .add-row {
+            display: flex;
+            gap: 8px;
+        }
+        .add-row input {
+            flex: 1;
+            padding: 10px 14px;
+            font-size: 0.95rem;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .add-row input::placeholder { color: rgba(255,255,255,0.3); }
+        .add-row input:focus { border-color: rgba(108,130,251,0.5); }
+        .add-row button {
+            padding: 10px 20px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(135deg, #6a82fb, #fc5c7d);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.15s;
+            white-space: nowrap;
+        }
+        .add-row button:hover { transform: scale(1.03); }
+        .add-row button:active { transform: scale(0.96); }
+        .add-hint {
+            margin-top: 6px;
+            font-size: 0.82rem;
+            min-height: 1.2em;
+            transition: all 0.2s;
+        }
+        .add-hint.ok   { color: rgba(0,206,201,0.6); }
+        .add-hint.warn { color: #ff8a9b; }
+
+        /* 清空按钮 */
+        .clear-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+        .btn-clear-all {
+            padding: 6px 16px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: rgba(255,255,255,0.35);
+            background: rgba(252,92,125,0.1);
+            border: 1px solid rgba(252,92,125,0.15);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-clear-all:hover {
+            color: #ff8a9b;
+            background: rgba(252,92,125,0.2);
+            border-color: rgba(252,92,125,0.3);
+        }
+        .btn-clear-all.confirm {
+            color: #fff;
+            background: rgba(252,92,125,0.35);
+            border-color: #ff8a9b;
+        }
+        .btn-clear-all.confirm:hover {
+            background: rgba(252,92,125,0.5);
+        }
+        .clear-status {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.25);
+        }
+
+        @media (max-width: 520px) {
+            canvas { width: 340px; height: 340px; }
+            h1 { font-size: 1.6rem; }
+            .title-wrap::before,
+            .title-wrap::after { width: 30px; }
+            .title-wrap::before { right: calc(100% + 12px); }
+            .title-wrap::after  { left: calc(100% + 12px); }
+            .center-circle { width: 60px; height: 60px; font-size: 16px; }
+            .pointer { top: -14px; border-left-width: 14px; border-right-width: 14px; border-top-width: 28px; }
+            .pointer::after { top: -36px; width: 8px; height: 8px; }
+            .btn-spin { padding: 12px 40px; font-size: 1rem; }
+            .result { font-size: 1.3rem; }
+            .intro { margin: -12px auto 20px; padding: 12px 14px; }
+            .intro p { font-size: 0.8rem; }
+            .modal-panel { max-height: 85vh; }
+            .modal-body { padding: 12px 16px; }
+            .modal-header { padding: 16px 16px 10px; }
+            .modal-footer { padding: 10px 16px 16px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 星空粒子 -->
+    <div class="stars" id="starsContainer"></div>
+    <!-- 流星 -->
+    <div class="shooting-star" id="shootingStar1" style="top:10%;left:80%;animation-delay:3s;animation-duration:4s;"></div>
+    <div class="shooting-star" id="shootingStar2" style="top:20%;left:70%;animation-delay:8s;animation-duration:5s;"></div>
+    <div class="shooting-star" id="shootingStar3" style="top:5%;left:90%;animation-delay:14s;animation-duration:3.5s;"></div>
+    <!-- 底部光晕 -->
+    <div class="glow-bg"></div>
+
+    <div class="container">
+        <div class="title-wrap">
+            <h1>✦ 命运大转盘 ✦</h1>
+        </div>
+        <div class="intro">
+            <p>点击 <span class="hl">开始转动</span> 或直接点击转盘，让命运替你决定今天做什么。<br>每一项被抽中的概率完全相等，结果全靠运气 🎲<br>可通过 <span class="hl2">管理选项</span> 自由增删改转盘内容</p>
+        </div>
+        <div class="wheel-wrapper">
+            <div class="pointer"></div>
+            <canvas id="wheelCanvas" width="600" height="600"></canvas>
+            <div class="center-circle">GO</div>
+        </div>
+        <button class="btn-spin" id="spinBtn">🎯 开始转动</button>
+        <div class="btn-row">
+            <button class="btn-manage" id="manageBtn">⚙️ 管理选项</button>
+        </div>
+        <div class="result" id="result">点击按钮，试试手气！</div>
+        <div class="footer-text">— 今天做什么由天定 —</div>
+    </div>
+
+    <!-- 管理弹窗 -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <h2>⚙️ 管理选项</h2>
+                <button class="modal-close" id="modalClose">✕</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- 由 JS 动态渲染 -->
+            </div>
+            <div class="modal-footer">
+                <div class="add-row">
+                    <input type="text" id="addInput" placeholder="输入新选项..." maxlength="12" />
+                    <button id="addBtn">➕ 添加</button>
+                </div>
+                <div class="clear-row">
+                    <span class="clear-status">共 <span id="itemCount">0</span> 项</span>
+                    <button class="btn-clear-all" id="clearAllBtn">🗑️ 清空全部</button>
+                </div>
+                <div class="add-hint" id="addHint"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ---------- 生成星空粒子 ----------
+        (function createStars() {
+            const container = document.getElementById('starsContainer');
+            const count = 180;
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = 1 + Math.random() * 3;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.setProperty('--duration', (2 + Math.random() * 4) + 's');
+                star.style.animationDelay = Math.random() * 5 + 's';
+                if (Math.random() > 0.7) {
+                    star.style.boxShadow = '0 0 6px ' + (Math.random() > 0.5 ? '#ffd700' : '#6a82fb');
+                }
+                container.appendChild(star);
+            }
+        })();
+
+        // ---------- 转盘核心逻辑 ----------
+        let items = ['吃饭','睡觉','打游戏','看电视','刷视频','看书','写作业','运动','旅游','做家务','逛街','看电影','听音乐','发呆','整理房间','出去走走'];
+        const PI = Math.PI;
+        const TAU = 2 * PI;
+
+        const canvas = document.getElementById('wheelCanvas');
+        const ctx = canvas.getContext('2d');
+        const spinBtn = document.getElementById('spinBtn');
+        const resultDiv = document.getElementById('result');
+
+        const colors = [
+            ['#FF6B6B','#ee5a24'], ['#4ECDC4','#00b894'], ['#45B7D1','#0984e3'], ['#FFA07A','#e17055'],
+            ['#98D8C8','#00cec9'], ['#DDA0DD','#a29bfe'], ['#F7DC6F','#fdcb6e'], ['#BB8FCE','#6c5ce7'],
+            ['#F1948A','#d63031'], ['#85C1E9','#74b9ff'], ['#E8A0BF','#e84393'], ['#A29BFE','#4834d4'],
+            ['#FD79A8','#d63031'], ['#00CEC9','#00b894'], ['#FDCB6E','#f39c12'], ['#E17055','#e17055']
+        ];
+
+        let currentAngle = 0;
+        let spinning = false;
+        let spinVelocity = 0;
+        let spinDecay = 0;
+        let animationId = null;
+        let N = items.length;
+        let segmentAngle = TAU / N;
+
+        function updateN() {
+            N = items.length;
+            segmentAngle = N > 0 ? TAU / N : 0;
+        }
+
+        // ---------- 绘制转盘 ----------
+        function drawWheel(angle) {
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2;
+            const r = canvas.width / 2 - 8;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (N === 0) {
+                ctx.fillStyle = 'rgba(255,255,255,0.08)';
+                ctx.beginPath();
+                ctx.arc(cx, cy, r, 0, TAU);
+                ctx.fill();
+                ctx.fillStyle = 'rgba(255,255,255,0.25)';
+                ctx.font = '18px "Microsoft YaHei","PingFang SC",sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('暂无选项', cx, cy - 12);
+                ctx.font = '13px "Microsoft YaHei","PingFang SC",sans-serif';
+                ctx.fillStyle = 'rgba(255,255,255,0.15)';
+                ctx.fillText('请点击「管理选项」添加', cx, cy + 18);
+                return;
+            }
+
+            // ─── 外圈装饰环 ───
+            ctx.beginPath();
+            ctx.arc(cx, cy, r + 2, 0, TAU);
+            ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // ─── 外圈小圆点 ───
+            const dotCount = Math.max(N * 3, 30);
+            for (let i = 0; i < dotCount; i++) {
+                const a = (i / dotCount) * TAU;
+                const dx = cx + Math.cos(a) * (r + 1);
+                const dy = cy + Math.sin(a) * (r + 1);
+                ctx.beginPath();
+                ctx.arc(dx, dy, 2.5, 0, TAU);
+                ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.3)' : 'rgba(255,255,255,0.1)';
+                ctx.fill();
+            }
+
+            // ─── 扇形区域 ───
+            for (let i = 0; i < N; i++) {
+                const start = angle + i * segmentAngle;
+                const end = start + segmentAngle;
+                const mid = start + segmentAngle / 2;
+
+                // 扇形渐变
+                const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+                const c = colors[i % colors.length];
+                grad.addColorStop(0, c[0]);
+                grad.addColorStop(1, c[1]);
+
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, r, start, end);
+                ctx.closePath();
+                ctx.fillStyle = grad;
+                ctx.fill();
+
+                // 扇形边框
+                ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                // 扇形高光
+                const hlGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+                hlGrad.addColorStop(0, 'rgba(255,255,255,0.15)');
+                hlGrad.addColorStop(0.4, 'rgba(255,255,255,0.04)');
+                hlGrad.addColorStop(1, 'rgba(0,0,0,0.06)');
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, r, start, end);
+                ctx.closePath();
+                ctx.fillStyle = hlGrad;
+                ctx.fill();
+
+                // 扇形外圈小高光（靠近边缘的一条亮线）
+                const shineGrad = ctx.createRadialGradient(
+                    cx + Math.cos(mid) * r * 0.75, cy + Math.sin(mid) * r * 0.75, 0,
+                    cx, cy, r
+                );
+                shineGrad.addColorStop(0.85, 'rgba(255,255,255,0)');
+                shineGrad.addColorStop(0.92, 'rgba(255,255,255,0.08)');
+                shineGrad.addColorStop(1, 'rgba(255,255,255,0)');
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, r, start, end);
+                ctx.closePath();
+                ctx.fillStyle = shineGrad;
+                ctx.fill();
+
+                // 文字（字号根据数量自适应）
+                const fontSize = N <= 10 ? 22 : (N <= 14 ? 18 : 15);
+                const textAngle = start + segmentAngle / 2;
+                const textR = r * 0.60;
+                const tx = cx + Math.cos(textAngle) * textR;
+                const ty = cy + Math.sin(textAngle) * textR;
+
+                ctx.save();
+                ctx.translate(tx, ty);
+                ctx.rotate(textAngle + PI / 2);
+
+                // 文字阴影
+                ctx.shadowColor = 'rgba(0,0,0,0.2)';
+                ctx.shadowBlur = 4;
+                ctx.shadowOffsetX = 1;
+                ctx.shadowOffsetY = 1;
+                ctx.fillStyle = '#fff';
+                ctx.font = `bold ${fontSize}px "Microsoft YaHei","PingFang SC",sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(items[i], 0, 0);
+
+                // 文字本身（白色带透明度）
+                ctx.shadowColor = 'transparent';
+                ctx.fillStyle = 'rgba(255,255,255,0.85)';
+                ctx.fillText(items[i], 0, 0);
+                ctx.restore();
+            }
+
+            // ─── 内圈阴影（凹陷效果） ───
+            const innerShadowGrad = ctx.createRadialGradient(cx, cy, 38, cx, cy, 60);
+            innerShadowGrad.addColorStop(0, 'rgba(0,0,0,0)');
+            innerShadowGrad.addColorStop(0.5, 'rgba(0,0,0,0.08)');
+            innerShadowGrad.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.beginPath();
+            ctx.arc(cx, cy, 60, 0, TAU);
+            ctx.fillStyle = innerShadowGrad;
+            ctx.fill();
+
+            // ─── 内圈装饰环 ───
+            ctx.beginPath();
+            ctx.arc(cx, cy, 42, 0, TAU);
+            ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        }
+
+        function spinAnimation() {
+            if (!spinning) return;
+            spinVelocity *= spinDecay;
+            currentAngle += spinVelocity;
+
+            // 实时显示指针所指选项
+            const current = getResult(currentAngle);
+            resultDiv.textContent = `🎯 ${current}`;
+
+            if (Math.abs(spinVelocity) < 0.001) {
+                spinning = false;
+                spinBtn.disabled = false;
+                const winner = getResult(currentAngle);
+                resultDiv.textContent = `🎉 你抽到了：${winner}！`;
+                resultDiv.classList.remove('pop');
+                void resultDiv.offsetWidth;
+                resultDiv.classList.add('pop');
+                cancelAnimationFrame(animationId);
+                animationId = null;
+                return;
+            }
+
+            drawWheel(currentAngle);
+            animationId = requestAnimationFrame(spinAnimation);
+        }
+
+        function getResult(angle) {
+            const pointerAngle = -PI / 2;
+            const normalized = ((pointerAngle - angle) % TAU + TAU) % TAU;
+            const index = Math.floor(normalized / segmentAngle);
+            return items[index % N];
+        }
+
+        function startSpin() {
+            if (spinning) return;
+            if (N < 2) {
+                resultDiv.textContent = '⚠️ 至少需要 2 个选项！';
+                return;
+            }
+            spinning = true;
+            spinBtn.disabled = true;
+            resultDiv.textContent = '🔄 转起来啦……';
+            spinVelocity = 25 + Math.random() * 20;
+            spinDecay = 0.975 - Math.random() * 0.01;
+            if (animationId) cancelAnimationFrame(animationId);
+            animationId = requestAnimationFrame(spinAnimation);
+        }
+
+        spinBtn.addEventListener('click', startSpin);
+        canvas.addEventListener('click', startSpin);
+
+        // ---------- 管理弹窗 ----------
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalBody = document.getElementById('modalBody');
+        const modalClose = document.getElementById('modalClose');
+        const manageBtn = document.getElementById('manageBtn');
+        const addInput = document.getElementById('addInput');
+        const addBtn = document.getElementById('addBtn');
+        const addHint = document.getElementById('addHint');
+        const clearAllBtn = document.getElementById('clearAllBtn');
+        const itemCount = document.getElementById('itemCount');
+
+
+        function renderItems() {
+            modalBody.innerHTML = '';
+            items.forEach((name, i) => {
+                const row = document.createElement('div');
+                row.className = 'item-row';
+                row.dataset.index = i;
+
+                const dot = document.createElement('span');
+                dot.className = 'item-color-dot';
+                dot.style.background = colors[i % colors.length][0];
+
+                const nameSpan = document.createElement('span');
+                nameSpan.className = 'item-name';
+                nameSpan.textContent = name;
+
+                const actions = document.createElement('div');
+                actions.className = 'item-actions';
+
+                const editBtn = document.createElement('button');
+                editBtn.className = 'item-btn item-btn-edit';
+                editBtn.textContent = '✏️ 改';
+                editBtn.addEventListener('click', () => inlineEdit(row, i));
+
+                const delBtn = document.createElement('button');
+                delBtn.className = 'item-btn item-btn-del';
+                delBtn.textContent = '🗑️ 删';
+                delBtn.addEventListener('click', () => inlineDelete(row, i));
+
+                actions.appendChild(editBtn);
+                actions.appendChild(delBtn);
+                row.appendChild(dot);
+                row.appendChild(nameSpan);
+                row.appendChild(actions);
+                modalBody.appendChild(row);
+            });
+            itemCount.textContent = items.length;
+        }
+
+        // ---------- 内联编辑 ----------
+        function inlineEdit(row, index) {
+            const nameSpan = row.querySelector('.item-name');
+            const actions = row.querySelector('.item-actions');
+            const oldVal = items[index];
+
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'inline-edit-input';
+            input.value = oldVal;
+            input.maxLength = 12;
+
+            const saveBtn = document.createElement('button');
+            saveBtn.className = 'inline-btn inline-btn-save';
+            saveBtn.textContent = '保存';
+            const cancelBtn = document.createElement('button');
+            cancelBtn.className = 'inline-btn inline-btn-cancel';
+            cancelBtn.textContent = '取消';
+
+            actions.innerHTML = '';
+            actions.appendChild(saveBtn);
+            actions.appendChild(cancelBtn);
+            nameSpan.replaceWith(input);
+
+            input.focus();
+            input.select();
+
+            function finish(save) {
+                const val = input.value.trim();
+                if (save && val && val !== oldVal) {
+                    items[index] = val;
+                    refreshWheel();
+                } else {
+                    // 恢复
+                    nameSpan.textContent = oldVal;
+                    input.replaceWith(nameSpan);
+                    actions.innerHTML = '';
+                    const eb = document.createElement('button');
+                    eb.className = 'item-btn item-btn-edit';
+                    eb.textContent = '✏️ 改';
+                    eb.addEventListener('click', () => inlineEdit(row, index));
+                    const db = document.createElement('button');
+                    db.className = 'item-btn item-btn-del';
+                    db.textContent = '🗑️ 删';
+                    db.addEventListener('click', () => inlineDelete(row, index));
+                    actions.appendChild(eb);
+                    actions.appendChild(db);
+                }
+            }
+
+            saveBtn.addEventListener('click', () => finish(true));
+            cancelBtn.addEventListener('click', () => finish(false));
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') finish(true);
+                if (e.key === 'Escape') finish(false);
+            });
+        }
+
+        // ---------- 内联删除 ----------
+        function inlineDelete(row, index) {
+            if (items.length <= 2) {
+                const nameSpan = row.querySelector('.item-name');
+                const orig = nameSpan.textContent;
+                nameSpan.textContent = '⚠️ 至少保留 2 项！';
+                nameSpan.style.color = '#ff8a9b';
+                setTimeout(() => { nameSpan.textContent = orig; nameSpan.style.color = ''; }, 1200);
+                return;
+            }
+
+            const actions = row.querySelector('.item-actions');
+            actions.innerHTML = '';
+
+            const hint = document.createElement('span');
+            hint.className = 'del-confirm-text';
+            hint.textContent = '确认删除？';
+
+            const yesBtn = document.createElement('button');
+            yesBtn.className = 'item-btn item-btn-del-confirm';
+            yesBtn.textContent = '是';
+            const noBtn = document.createElement('button');
+            noBtn.className = 'inline-btn inline-btn-cancel';
+            noBtn.textContent = '否';
+
+            actions.appendChild(hint);
+            actions.appendChild(yesBtn);
+            actions.appendChild(noBtn);
+
+            yesBtn.addEventListener('click', () => {
+                items.splice(index, 1);
+                refreshWheel();
+            });
+            noBtn.addEventListener('click', () => {
+                // 恢复原样
+                restoreActions(row, index);
+            });
+        }
+
+        function restoreActions(row, index) {
+            const actions = row.querySelector('.item-actions');
+            actions.innerHTML = '';
+            const eb = document.createElement('button');
+            eb.className = 'item-btn item-btn-edit';
+            eb.textContent = '✏️ 改';
+            eb.addEventListener('click', () => inlineEdit(row, index));
+            const db = document.createElement('button');
+            db.className = 'item-btn item-btn-del';
+            db.textContent = '🗑️ 删';
+            db.addEventListener('click', () => inlineDelete(row, index));
+            actions.appendChild(eb);
+            actions.appendChild(db);
+        }
+
+        function addItem() {
+            const val = addInput.value.trim();
+            if (!val) { addInput.focus(); return; }
+            if (items.includes(val)) {
+                addHint.textContent = '⚠️ 该选项已存在';
+                addHint.className = 'add-hint warn';
+                setTimeout(() => { addHint.textContent = ''; addHint.className = 'add-hint'; }, 1500);
+                return;
+            }
+            items.push(val);
+            addInput.value = '';
+            addHint.textContent = `✅ 已添加「${val}」`;
+            addHint.className = 'add-hint ok';
+            setTimeout(() => { addHint.textContent = ''; addHint.className = 'add-hint'; }, 1500);
+            refreshWheel();
+        }
+
+        // ---------- 清空全部 ----------
+        let clearConfirming = false;
+        function clearAll() {
+            if (!clearConfirming) {
+                clearConfirming = true;
+                clearAllBtn.textContent = '⚠️ 确认清空？';
+                clearAllBtn.classList.add('confirm');
+                setTimeout(() => {
+                    clearConfirming = false;
+                    clearAllBtn.textContent = '🗑️ 清空全部';
+                    clearAllBtn.classList.remove('confirm');
+                }, 3000);
+                return;
+            }
+            clearConfirming = false;
+            clearAllBtn.textContent = '🗑️ 清空全部';
+            clearAllBtn.classList.remove('confirm');
+            items = [];
+            currentAngle = 0;
+            refreshWheel();
+            addHint.textContent = '✅ 已清空，请添加新选项';
+            addHint.className = 'add-hint ok';
+            setTimeout(() => { addHint.textContent = ''; addHint.className = 'add-hint'; }, 2000);
+        }
+
+        function refreshWheel() {
+            updateN();
+            if (animationId) { cancelAnimationFrame(animationId); animationId = null; }
+            spinning = false;
+            spinBtn.disabled = N < 2;
+            if (N < 2) resultDiv.textContent = N === 0 ? '📋 暂无选项，请先添加' : '⚠️ 至少需要 2 个选项';
+            drawWheel(currentAngle);
+            renderItems();
+        }
+
+        // 打开/关闭弹窗
+        function openModal() {
+            renderItems();
+            modalOverlay.classList.add('show');
+        }
+        function closeModal() {
+            modalOverlay.classList.remove('show');
+        }
+
+        manageBtn.addEventListener('click', openModal);
+        modalClose.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+        addBtn.addEventListener('click', addItem);
+        addInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') addItem(); });
+        clearAllBtn.addEventListener('click', clearAll);
+
+        // ESC 关闭
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modalOverlay.classList.contains('show')) closeModal();
+        });
+
+        // ---------- 初始绘制 ----------
+        updateN();
+        drawWheel(0);
+    </script>
+</body>
+</html>

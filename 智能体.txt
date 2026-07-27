@@ -1,0 +1,21 @@
+```bash
+curl --location 'https://yuanqi.tencent.com/openapi/v1/agent/chat/completions' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer xU0gYRBUOFJmK7SQwz4M1iWpZSSys4Iz' \
+--data '{
+    "assistant_id": "2079379713686174784",
+    "user_id": "username",
+    "stream": true,
+    "messages": [
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "text",
+                    "text": "你好"
+                }
+            ]
+        }
+    ]
+}'
+```
